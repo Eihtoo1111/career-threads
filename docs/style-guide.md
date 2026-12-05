@@ -1,6 +1,6 @@
 # Seneca style guide for the app
 
-Applied 2026-12-05 to every screen. Saved as a draft in Studio; **not yet published**.
+Applied 2026-12-05 to every screen. **Published as v133** on 2026-12-05.
 All colours, fonts and sizes come from the named formulas in `App.Formulas`. Use the token names below, never hardcoded `RGBA(...)` values or `Color.X`.
 
 ## Tokens

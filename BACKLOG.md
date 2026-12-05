@@ -82,7 +82,7 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
 - **Impact:** F_Jackets - S (5-7) shows −2: 28 received, 30 checked out. Either checkouts were allowed with no stock, or some intake was never recorded.
 - **Fix:** Add a stock check to Add Item and Checkout: `available = Intake + AuditAdjustment − Checkout (+ Return)`. Block when the basket would exceed it. Then reconcile the existing data with an Audit adjustment.
 
-### ✅ B-12 Home: the red edge of the Inventory card opens Student Registration (fixed in the draft by the new Home tiles)
+### ✅ B-12 Home: the red edge of the Inventory card opens Student Registration (fixed by the new Home tiles, v133)
 - **Where:** `ScrHome.Rectangle7_1.OnSelect = Navigate(scrRegisterStudent)`. It should be `Navigate(ScrInventory)`.
 - The red edge of the Intake card (`Rectangle7_4`) has no OnSelect at all.
 
@@ -93,11 +93,11 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
 
 ## 🎨 UI / Standardization (Team)
 
-### ✅ U-1 Seneca branding on every screen: done 2026-12-05 (saved draft, **not published**)
+### ✅ U-1 Seneca branding on every screen: done 2026-12-05 (**published as v133**)
 - All hardcoded navy, purple and blue values are replaced with `ct*` tokens.
 - Red header bar, light grey background, white panels and cards, dark section bands. See `docs/style-guide.md`.
 
-### ✅ U-2 Consistent layout: done 2026-12-05 (saved draft, **not published**)
+### ✅ U-2 Consistent layout: done 2026-12-05 (**published as v133**)
 - Home: dark Seneca tiles (icon, title, subtitle, red accent, hover highlight) and a welcome line. The whole tile is clickable.
 - Register Student: a 2-column form (Student ID | Seneca Email, First | Last Name, Program), with input hints.
 - Same header on every screen.
@@ -136,7 +136,7 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
 1. **B-1** and **B-2**: limits break without them, and the B-1 date bug hits on 2027-01-01. Also **B-11**: stock can go negative.
 2. **B-3**, **B-8**, **B-6**: small and visible to users.
 3. **B-5**, inventory delegation.
-4. ~~U-1, U-2~~ (done, waiting to be published), then **U-4** and **U-3**.
+4. ~~U-1, U-2~~ (done, live in v133), then **U-4** and **U-3**.
 5. **B-4**, after the team decides how returns should work.
 6. Cleanup and handover.
 

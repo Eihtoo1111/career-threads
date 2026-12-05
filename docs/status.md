@@ -1,4 +1,4 @@
-# Current status: 2026-12-05 (published v131 + saved restyle draft)
+# Current status: 2026-12-05 (live v133)
 
 | Screen | Status | Notes |
 |---|---|---|
@@ -13,7 +13,7 @@
 
 ## Done recently
 
-- **Seneca restyle of every screen** (U-1, U-2). Saved in Studio, **not published yet**. See `style-guide.md`. Student lookup re-tested in preview after the restyle: OK.
+- **Seneca restyle of every screen** (U-1, U-2). **Published as v133** on 2026-12-05. See `style-guide.md`. Student lookup re-tested in preview after the restyle: OK.
 
 - Checkout limit enforcement: Add Item checks usage plus basket against the limit, and Checkout blocks anything over the limit (v12x).
 - Seneca theme tokens added to App.Formulas.

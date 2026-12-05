@@ -17,7 +17,7 @@ A Power Apps canvas app for Seneca Polytechnic's Career Threads program. Staff u
 | App ID | `d4feb6bb-8f0a-479c-b3c9-4277aeda2806` |
 | Environment | `Default-eb34f74a-58e7-4a8b-9e59-433e4c412757` (Seneca tenant) |
 | Owner | Ren Wynter |
-| Snapshot in this repo | Published v131 + the Seneca restyle (saved draft, not yet published), 2026-12-05 |
+| Snapshot in this repo | **Live version 133** (Seneca restyle, published 2026-12-05) |
 
 Studio allows only one editor at a time, so coordinate before you open the app for editing.
 
