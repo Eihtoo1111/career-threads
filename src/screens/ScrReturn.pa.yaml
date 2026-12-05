@@ -1,0 +1,429 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  ScrReturn:
+    Properties:
+      Fill: =ctWhite
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - txtReturnHEading:
+          Control: ModernText@1.0.0
+          Properties:
+            Align: =Align.Center
+            AutoHeight: =true
+            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderStyle: =BorderStyle.Dashed
+            BorderThickness: =0
+            FontWeight: =FontWeight.Semibold
+            Height: =60
+            Size: =40
+            Text: ="Student Return"
+            Width: =600
+            X: =383
+            Y: =12
+      - GalItemsReceived:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderThickness: =2
+            Height: =319
+            Items: |-
+              =Filter(
+                  Transactions,
+                  Student.Value = varSelectedStudent.StudentID &&
+                  'Transaction Type'.Value = "Checkout"
+              )
+            OnSelect: |-
+              =Set(
+                  varSelectedTransaction,
+                  ThisItem
+              )
+            TemplateFill: =
+            Width: =495
+            X: =24
+            Y: =436
+          Children:
+            - Title9:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =46
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  Text: |-
+                    =ThisItem.Product.Value &
+                    " | " &
+                    ThisItem.'Transaction Type'.Value &
+                    " | Qty: " &
+                    Text(ThisItem.Quantity)
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =465
+                  X: =16
+                  Y: =(Parent.TemplateHeight - (Self.Size * 1.8 + Subtitle8.Size * 1.8)) / 2
+            - Subtitle8:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =Self.Size * 1.8
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =12
+                  Text: =ThisItem.Title
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =Title9.Width
+                  X: =Title9.X
+                  Y: =Title9.Y + Title9.Height
+            - Separator6:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =8
+                  OnSelect: =Select(Parent)
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - Self.Height
+            - Rectangle10:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(0, 18, 107, 1)
+                  Height: =Parent.TemplateHeight - Separator6.Height
+                  OnSelect: =Select(Parent)
+                  Visible: =ThisItem.IsSelected
+                  Width: =4
+      - txtID:
+          Control: ModernText@1.0.0
+          Properties:
+            Height: =65
+            Size: =25
+            Text: ="Student ID"
+            Width: =135
+            X: =4
+            Y: =100
+      - txtStudentSearch:
+          Control: ModernTextInput@1.1.2
+          Properties:
+            Default: =
+            Height: =61
+            Width: =259
+            X: =161
+            Y: =104
+      - btnFindStudentID:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =50
+            Icon: =Icon.Search
+            OnSelect: |-
+              =Set(
+                  varSelectedStudent,
+                  LookUp(
+                      'Students List-Master Record',
+                      StudentID = txtStudentSearch.Text
+                  )
+              );
+
+              ClearCollect(
+                  colUsage,
+                  Filter(
+                      Transactions,
+                      Student.Value = varSelectedStudent.StudentID &&
+                      'Transaction Type'.Value = "Checkout"
+                  )
+              );
+            Width: =45
+            X: =439
+            Y: =117
+      - txtFirstName:
+          Control: ModernTextInput@1.1.2
+          Properties:
+            Height: =61
+            Width: =223
+            X: =792
+            Y: =104
+      - txtName:
+          Control: ModernText@1.0.0
+          Properties:
+            Height: =48
+            Size: =25
+            Text: ="Student Name"
+            Width: =180
+            X: =587
+            Y: =108
+      - txtLastName:
+          Control: ModernTextInput@1.1.2
+          Properties:
+            Height: =61
+            Width: =223
+            X: =1048
+            Y: =104
+      - btnFindStudentName:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Height: =48
+            Icon: =Icon.Search
+            OnSelect: |-
+              =Set(
+                  varSelectedStudent,
+                  LookUp(
+                      'Students List-Master Record',
+                      'First Name' = txtFirstName.Text &&
+                      'Last Name' = txtLastName.Text
+                  )
+              );
+
+              ClearCollect(
+                  colUsage,
+                  Filter(
+                      Transactions,
+                      Student.Value = varSelectedStudent.StudentID &&
+                      'Transaction Type'.Value = "Checkout"
+                  )
+              );
+            Width: =45
+            X: =1295
+            Y: =117
+      - txtStudentInfotag:
+          Control: ModernText@1.0.0
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderStyle: =BorderStyle.Dashed
+            BorderThickness: =0
+            FontWeight: =FontWeight.Semibold
+            Height: =63
+            Size: =35
+            Text: ="Student Information"
+            Width: =500
+            X: =444
+            Y: =188
+      - txtNameDisplay:
+          Control: ModernText@1.0.0
+          Properties:
+            Fill: =Color.AntiqueWhite
+            Height: =52
+            Size: =25
+            Text: |-
+              ="Name: " &
+              varSelectedStudent.'First Name' &
+              " " &
+              varSelectedStudent.'Last Name'
+            Width: =455
+            X: =741
+            Y: =274
+      - txtIDDisplay:
+          Control: ModernText@1.0.0
+          Properties:
+            Fill: =Color.AntiqueWhite
+            Height: =49
+            Size: =25
+            Text: |-
+              ="Student ID: " &
+              varSelectedStudent.StudentID
+            Width: =401
+            X: =161
+            Y: =276
+      - txtCurrentlyChecked:
+          Control: ModernText@1.0.0
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderStyle: =BorderStyle.Dashed
+            BorderThickness: =0
+            FontWeight: =FontWeight.Semibold
+            Height: =63
+            Size: =35
+            Text: ="Items Received This Semester"
+            Width: =507
+            X: =24
+            Y: =357
+      - txtSelectedItem:
+          Control: ModernText@1.0.0
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderStyle: =BorderStyle.Dashed
+            BorderThickness: =0
+            FontWeight: =FontWeight.Semibold
+            Height: =63
+            Size: =35
+            Text: ="Selected Item"
+            Width: =326
+            X: =832
+            Y: =361
+      - txtitemname:
+          Control: ModernText@1.0.0
+          Properties:
+            Height: =47
+            Size: =20
+            Text: ="Item Name:"
+            Width: =147
+            X: =777
+            Y: =436
+      - txtproductname:
+          Control: ModernText@1.0.0
+          Properties:
+            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Height: =47
+            Text: =varSelectedTransaction.Product.Value
+            Width: =391
+            X: =948
+            Y: =436
+      - txtdatereceived:
+          Control: ModernText@1.0.0
+          Properties:
+            Height: =61
+            Size: =20
+            Text: ="Date Received:"
+            Width: =145
+            X: =777
+            Y: =498
+      - txtdate:
+          Control: ModernText@1.0.0
+          Properties:
+            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Height: =47
+            Text: |-
+              =
+              Text(
+                  varSelectedTransaction.'Transaction Date',
+                  "[$-en-US]mmm d, yyyy"
+              )
+            Width: =248
+            X: =948
+            Y: =505
+      - txtquantitynumber:
+          Control: ModernText@1.0.0
+          Properties:
+            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Height: =42
+            Text: =varSelectedTransaction.Quantity
+            Width: =140
+            X: =947
+            Y: =640
+      - txtquantity:
+          Control: ModernText@1.0.0
+          Properties:
+            Height: =42
+            Size: =20
+            Text: ="Quantity:"
+            Width: =132
+            X: =778
+            Y: =640
+      - txttransactiontype:
+          Control: ModernText@1.0.0
+          Properties:
+            Height: =38
+            Size: =20
+            Text: ="Transaction Type:"
+            Width: =174
+            X: =777
+            Y: =576
+      - txttransaction:
+          Control: ModernText@1.0.0
+          Properties:
+            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Height: =47
+            Size: =20
+            Text: =varSelectedTransaction.'Transaction Type'.Value
+            Width: =140
+            X: =947
+            Y: =567
+      - btnprocessreturn:
+          Control: ModernButton@1.0.0
+          Properties:
+            BasePaletteColor: =ctRed
+            Height: =35
+            OnSelect: |-
+              =If(
+                  IsBlank(varSelectedTransaction),
+                  Notify(
+                      "Please select an item to return.",
+                      NotificationType.Error
+                  ),
+
+                  Patch(
+                      Transactions,
+                      varSelectedTransaction,
+                      {
+                          'Transaction Type': {Value: "Return"}
+                      }
+                  );
+
+                  Refresh(Transactions);
+
+                  Set(varSelectedTransaction, Blank());
+                  Set(varSelectedStudent, Blank());
+
+                  Reset(txtStudentSearch);
+                  Reset(txtFirstName);
+                  Reset(txtLastName);
+
+                  Notify(
+                      "Return processed successfully.",
+                      NotificationType.Success
+                  )
+              )
+            Text: ="Process Return"
+            Width: =169
+            X: =1170
+            Y: =708
+      - IconHome_3:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctRed
+            Icon: =Icon.Home
+            OnSelect: =Navigate(ScrHome)
+            X: =19
+            Y: =17
+      - Icon3:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctRed
+            Icon: =Icon.Reset
+            OnSelect: |-
+              =Set(varSelectedStudent, Blank());
+              Set(varSelectedTransaction, Blank());
+
+              Reset(txtStudentSearch);
+              Reset(txtFirstName);
+              Reset(txtLastName);
+
+              Notify(
+                  "Form cleared.",
+                  NotificationType.Information
+              )
+            X: =1285
+            Y: =17

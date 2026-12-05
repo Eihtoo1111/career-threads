@@ -1,0 +1,132 @@
+# Backlog
+
+Priority: 🔴 critical (wrong data or limits can be bypassed) · 🟠 high · 🟡 medium · ⚪ low
+"Team" marks items from the team's own to-do list. Everything else comes from the code review of v131.
+Every fix must respect the foundation rule: no new lists, no connection changes, and Transactions stays the source of truth.
+
+---
+
+## ✅ Verification
+
+- [x] **V-1 (Team) Verify student lookup still works.** Done 2026-12-05 in Play mode:
+  - Lookup by Student ID shows the correct name and program.
+  - Lookup by first + last name shows the correct name and program.
+  - Re-check after every fix below.
+
+---
+
+## 🐞 Bugs
+
+### 🔴 B-1 Semester code is hardcoded to `"2026F"` in the Checkout usage lookup
+- **Where:** `ScrCheckout` → `'Student ID Input'.OnChange`, where `colUsage` filters on `'Semester Code' = "2026F"`.
+- **Impact:** From 2027-01-01, usage counts 0 for everybody, so limits stop working. New checkouts are stamped `2027W`, but usage keeps reading `2026F`.
+- **Fix:** Add a named formula to `App.Formulas`:
+  ```
+  CurrentSemester = Text(Today(),"yyyy") & If(Month(Today())<=4,"W",If(Month(Today())<=8,"S","F"));
+  ```
+  Then use `CurrentSemester` everywhere: the usage filter, the Checkout Patch, Intake, and Return. Remove the dead expression in `ScrCheckout.OnVisible`.
+
+### 🔴 B-2 Name search doesn't load usage, so limits can be bypassed
+- **Where:** `ScrCheckout` → `IconSearch.OnSelect` only sets `varStudent`.
+- **Impact:** When a student is found by name, `colUsage` stays empty. The app shows 0 used and lets staff check out beyond the limit.
+- **Fix:** After setting `varStudent`, load `colUsage` with the same filter as the ID path. Filter on `varStudent.StudentID` so both paths use one formula. Ideally move it into a single place, such as a hidden button or a named formula/UDF.
+- **Also:** When two students share a name, LookUp takes the first one. Warn when `CountRows(Filter(...)) > 1` and ask for the Student ID.
+
+### 🟠 B-3 Usage labels show blank instead of `0`
+- **Where:** `lblTradUsed`, `lblNonTradUsed`, `lblAccUsed`, `lblShoesUsed`.
+- **Impact:** They read "of 3 used" with no number.
+- **Fix:** `Coalesce(Sum(...), 0) & " of 3 used"`. Use `ctRed` / `ctText` instead of `Color.Red` / `Color.Black`.
+
+### 🟠 B-4 Return overwrites the original Checkout transaction
+- **Where:** `ScrReturn` → `btnprocessreturn` patches the Checkout row's `'Transaction Type'` to `"Return"`.
+- **Impact:** The original checkout is lost from history, which breaks the "Transactions is the source of truth" rule. Return usage is also not filtered by semester.
+- **Fix:** Leave the Checkout row as it is and **add** a new `Return` transaction for the same student, product and semester. Change the usage formula to Checkout − Return for the current semester.
+- **Needs team decision:** should a return give the student their allowance back? See the questions below.
+
+### 🟠 B-5 (Team) Inventory delegation warnings
+- **Where:** `ScrInventory.galInventory`: the Items, Subtitle3, Label8 (Checked Out) and Label10 (On Hand) formulas. There are 8 warnings.
+- **Cause:** `Sum(Filter(Transactions, Product.Value = ThisItem.Name && ...))` can't be delegated to SharePoint. Once Transactions passes the row limit (500 by default, 2000 at most), the totals will be **silently wrong**.
+- **Fix (no new lists):**
+  1. Quick fix: raise the data row limit to 2000 in Settings. This only delays the problem.
+  2. Recommended: in `ScrInventory.OnVisible`, load only the needed columns once. Keep the filter delegable, for example on `'Transaction Date'` ≥ a cutoff, or one ClearCollect per transaction type with a delegable `=` on a choice/text column. Then use `GroupBy`/`Sum` on the local collection, so the gallery reads the collection instead of SharePoint.
+  3. Longer term: have Intake, Checkout and Audit keep the Inventory list's `Expected Quantity` up to date as they write each Transaction. The gallery then reads one delegable list. Transactions is still the record; Inventory is only a cache.
+- Join on the Product **ID** instead of the name text (`Product.Id = ThisItem.ID`), so renaming a product doesn't break the totals.
+
+### 🟠 B-6 Checkout has no error handling and no double-submit guard
+- **Where:** `btnCheckout.OnSelect`, which uses ForAll + Patch with one row per unit.
+- **Impact:** If one Patch fails, the basket is still cleared and "Checkout Complete" still shows, so the record is only partly saved. A double-click can save the checkout twice.
+- **Fix:**
+  - Set `varBusy` to true at the start and disable the button while it is true.
+  - Wrap the work in `IfError(...)` and clear the basket only on success.
+  - Consider one row per product with `Quantity = n` instead of n rows. This needs team agreement because reports may count rows.
+
+### 🟡 B-7 Intake quantity isn't validated
+- **Where:** `ScrIntake.btnAddIntake` uses `Value(txtIntakeQuantity.Text)`.
+- **Fix:** Block blank, non-numeric, zero, negative and decimal values with a clear message, and set the input's Format to Number. The source dropdown is hardcoded; that is fine for now (see the questions below).
+
+### 🟡 B-8 (Team) Better limit messages
+- Use these exact messages: **"Traditional limit reached"**, **"Non-Traditional limit reached"**, **"Accessory limit reached"**, **"Shoes limit reached"**.
+- Add Item already names the category, but its wording is `"<cat> limit reached: X of Y …"`. Standardize it to `"<cat> limit reached. X of Y used this semester."`.
+- The Checkout block message lists several categories. Use the same wording, one line per category.
+- Keep the limits in one named formula, so the numbers in the messages, labels and checks always match:
+  ```
+  AllocationLimits = Table({Type:"Traditional",Limit:3},{Type:"Non-Traditional",Limit:3},{Type:"Accessory",Limit:3},{Type:"Shoes",Limit:1});
+  ```
+  The limits are currently hardcoded in the labels (`of 3`, `of 1`), in btnAddItem and in btnCheckout.
+
+### 🟡 B-9 Reports: Discrepancies card does nothing
+- `CardDiscrepancies` has no OnSelect, and `varReport` is set but never used. Either wire up the drill-down or remove it.
+
+### ⚪ B-10 Eligibility is only checked at registration
+- The ID regex runs only when a student is created. Checkout trusts whatever is in the Students list. This is fine as long as the list is curated. Note it for the handover.
+
+---
+
+## 🎨 UI / Standardization (Team)
+
+### 🟠 U-1 Seneca branding on every screen
+- Replace the hardcoded colours with the `ct*` tokens from `App.Formulas`:
+  - RGBA navy `(0,18,107)`
+  - `Color.Purple` on `btnregisterstudent`
+  - `Color.Red` / `Color.Black` on the usage labels
+- Primary actions use `ctRed` fill with `ctWhite` text. Secondary actions use a white fill, `ctRed` border and `ctRed` text.
+
+### 🟠 U-2 Consistent layout
+- **Same header on every screen:** a red bar with Home icon, title and reset. Build it as a **component** (or copy one group) so it is defined once.
+- **Same button style:** height `ctButtonHeight`, radius `ctRadius`, font `ctFont`, size `ctSizeBody`.
+- **Same spacing:** `ctMargin` outer padding and `ctGap` between controls.
+- **Same fonts:** `ctFont` everywhere, sizes from `ctSizeTitle`, `ctSizeHeader`, `ctSizeBody` and `ctSizeSmall` only. Labels are currently a mix of sizes 17, 30 and others.
+- **Same title format:** "Career Threads – <Screen>", in `ctSizeTitle`.
+
+### 🟡 U-3 Accessibility (App Checker)
+- Add `AccessibleLabel` to 95 controls, and fix 45 TabIndex and 16 FocusBorder issues. This is cheap to do during the U-1/U-2 pass.
+
+---
+
+## 🧹 Cleanup
+
+- **C-1** Remove the unused sample data sources: RadioSample, CustomGallerySample, DropDownSample, ComboBoxSample and ModernCardGallerySample.
+- **C-2** Remove the `varReport` variable (see B-9) and the dead code in `ScrCheckout.OnVisible`.
+- **C-3** Rename the default control names (`Label8`, `Label10`, `Subtitle3`, `Button5`, …) to meaningful ones for the handover.
+
+## 📦 Handover / risk
+
+- **H-1** The lists are on Ren's **personal OneDrive** site. Plan a move to a Seneca team site before the project ends. This changes connections, so treat it as a separate, planned task.
+- **H-2** Make the app co-owned by more than one person. Then publishing doesn't depend on one account.
+
+---
+
+## Suggested order
+
+1. **B-1** and **B-2**: limits break without them, and the B-1 date bug hits on 2027-01-01.
+2. **B-3**, **B-8**, **B-6**: small and visible to users.
+3. **B-5**, inventory delegation.
+4. **U-1**, **U-2**, **U-3** in one styling pass.
+5. **B-4**, after the team decides how returns should work.
+6. Cleanup and handover.
+
+## Open questions for the team
+
+1. **Returns:** should a returned item give the student their allowance back for that semester?
+2. **Checkout rows:** is one row per unit intentional (for reporting), or can a line be one row with Quantity n?
+3. **Donation sources:** keep them hardcoded, or read them from the Transactions `Source` choice column (`Choices(Transactions.Source)`), which needs no new list?

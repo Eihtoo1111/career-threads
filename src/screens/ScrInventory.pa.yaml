@@ -1,0 +1,262 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  ScrInventory:
+    Properties:
+      Fill: =ctWhite
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - Label6:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 1)
+            BorderStyle: =BorderStyle.Dashed
+            Color: =ctText
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Height: =80
+            Size: =ctSizeTitle
+            Text: ="Career Threads Inventory"
+            Width: =524
+            X: =414
+            Y: =12
+      - galInventory:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =473
+            Items: |-
+              =Filter(
+                  Products,
+                  IsBlank(txtInventorySearch.Text) ||
+                  StartsWith(
+                      Name,
+                      txtInventorySearch.Text
+                  )
+              )
+            ShowNavigation: =true
+            TemplateSize: =66
+            Width: =1336
+            X: =15
+            Y: =283
+          Children:
+            - Title3:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =51
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  Text: =ThisItem.Name
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =313
+                  X: =19
+                  Y: =7
+            - Subtitle3:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: |-
+                    =If(
+                        Value(Self.Text) < 0,
+                        Color.Red,
+                        Color.Black
+                    )
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =59
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =15
+                  Text: |-
+                    =Sum(
+                        Filter(
+                            Transactions,
+                            Product.Value = ThisItem.Name &&
+                            (
+                                'Transaction Type'.Value = "Intake" ||
+                                'Transaction Type'.Value = "AuditAdjustment"
+                            )
+                        ),
+                        Quantity
+                    )
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =142
+                  X: =377
+            - Rectangle3:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(0, 18, 107, 1)
+                  Height: =
+                  OnSelect: =Select(Parent)
+                  Visible: =ThisItem.IsSelected
+                  Width: =4
+            - Label8:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Color: |-
+                    =If(
+                        Value(Self.Text) < 0,
+                        Color.Red,
+                        Color.Black
+                    )
+                  Font: =Font.'Open Sans'
+                  Height: =54
+                  OnSelect: =Select(Parent)
+                  Size: =15
+                  Text: |-
+                    =Sum(
+                        Filter(
+                            Transactions,
+                            Product.Value = ThisItem.Name &&
+                            'Transaction Type'.Value = "Checkout"
+                        ),
+                        Quantity
+                    )
+                  Width: =168
+                  X: =753
+                  Y: =5
+            - Label10:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Color: |-
+                    =If(
+                        Value(Self.Text) < 0,
+                        Color.Red,
+                        Color.Black
+                    )
+                  Font: =Font.'Open Sans'
+                  Height: =59
+                  Size: =15
+                  Text: |-
+                    =Sum(
+                        Filter(
+                            Transactions,
+                            Product.Value = ThisItem.Name &&
+                            (
+                                'Transaction Type'.Value = "Intake" ||
+                                'Transaction Type'.Value = "AuditAdjustment"
+                            )
+                        ),
+                        Quantity
+                    )
+                    -
+                    Sum(
+                        Filter(
+                            Transactions,
+                            Product.Value = ThisItem.Name &&
+                            'Transaction Type'.Value = "Checkout"
+                        ),
+                        Quantity
+                    )
+                    +
+                    Sum(
+                        Filter(
+                            Transactions,
+                            Product.Value = ThisItem.Name &&
+                            'Transaction Type'.Value = "Return"
+                        ),
+                        Quantity
+                    )
+                  Width: =103
+                  X: =1142
+      - txtInventorySearch:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ctBorder
+            Default: =""
+            Font: =Font.'Open Sans'
+            Height: =80
+            HintText: ="Search Inventory..."
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            OnSelect: =
+            Reset: =true
+            Size: =20
+            Width: =576
+            X: =388
+            Y: =128
+      - Label11:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctRed
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Size: =ctSizeBody
+            Text: ="Product "
+            Width: =300
+            X: =30
+            Y: =225
+      - Label11_1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctRed
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Size: =ctSizeBody
+            Text: ="Received"
+            Width: =200
+            X: =364
+            Y: =225
+      - Label11_2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctRed
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Size: =ctSizeBody
+            Text: ="Checked Out"
+            Width: =200
+            X: =751
+            Y: =225
+      - Label11_3:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctRed
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Semibold
+            Size: =ctSizeBody
+            Text: ="Physical Count"
+            Width: =200
+            X: =1106
+            Y: =225
+      - NavHomeInven:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctRed
+            Icon: =Icon.Home
+            OnSelect: =Navigate(ScrHome)
+            X: =19
+            Y: =17

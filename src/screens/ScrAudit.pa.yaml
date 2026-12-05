@@ -1,0 +1,378 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  ScrAudit:
+    Properties:
+      Fill: =ctWhite
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - Text21:
+          Control: ModernText@1.0.0
+          Properties:
+            Align: =Align.Center
+            FontWeight: =FontWeight.Semibold
+            Height: =75
+            Size: =40
+            Text: ="Inventory Audit"
+            Width: =338
+            X: =512
+            Y: =16
+      - FrmAudit:
+          Control: Form@2.4.4
+          Variant: Modern
+          Layout: Vertical
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DataSource: =Transactions
+            DefaultMode: =FormMode.New
+            Height: =371
+            OnSuccess: |-
+              =Patch(
+                  Inventory,
+                  LookUp(
+                      Inventory,
+                      ID = FrmAudit.LastSubmit.Product.Id
+                  ),
+                  {
+                      'Physical Quantity': FrmAudit.LastSubmit.Quantity,
+                      'Last Audit Date': Today()
+                  }
+              );
+
+              Refresh(Inventory);
+              Refresh(Transactions);
+
+              ResetForm(FrmAudit);
+              NewForm(FrmAudit);
+
+              Notify(
+                  "Audit submitted successfully!",
+                  NotificationType.Success
+              );
+
+              Navigate(
+                  ScrHome,
+                  ScreenTransition.Fade
+              )
+            Width: =1268
+            X: =58
+            Y: =148
+          Children:
+            - Transaction Type_DataCard1:
+                Control: TypedDataCard@1.0.7
+                Variant: ModernComboBoxEdit
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  DataField: ="TransactionType"
+                  Default: =ThisItem.'Transaction Type'
+                  DisplayName: =DataSourceInfo([@Transactions],DataSourceInfo.DisplayName,'TransactionType')
+                  Height: =117
+                  Required: =false
+                  Update: =DataCardValue7.Selected
+                  Width: =422
+                  X: =0
+                  Y: =0
+                Children:
+                  - DataCardKey7:
+                      Control: ModernText@1.0.0
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontWeight: =FontWeight.Semibold
+                        Height: =38
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Size: =20
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 48
+                        Wrap: =false
+                        X: =24
+                        Y: =10
+                  - DataCardValue7:
+                      Control: ModernCombobox@1.1.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: =Parent.DisplayName
+                        DefaultSelectedItems: =[Parent.Default]
+                        DisplayMode: =Parent.DisplayMode
+                        Height: =58
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =Choices([@Transactions].'TransactionType')
+                        SelectMultiple: =false
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardKey7.Y + DataCardKey7.Height + 4
+                  - ErrorMessage7:
+                      Control: ModernText@1.0.0
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        Height: =30
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardValue7.Y + DataCardValue7.Height
+                  - StarVisible7:
+                      Control: ModernText@1.0.0
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        Color: =Color.Red
+                        Height: =DataCardKey7.Height
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey7.Y
+            - Product_DataCard1:
+                Control: TypedDataCard@1.0.7
+                Variant: ModernComboBoxEdit
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  DataField: ="Product"
+                  Default: =ThisItem.Product
+                  DisplayName: =DataSourceInfo([@Transactions],DataSourceInfo.DisplayName,'Product')
+                  Height: =129
+                  Required: =false
+                  Update: =DataCardValue9.Selected
+                  Width: =422
+                  WidthFit: =true
+                  X: =1
+                  Y: =0
+                Children:
+                  - DataCardKey9:
+                      Control: ModernText@1.0.0
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Size: =20
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 48
+                        Wrap: =false
+                        X: =24
+                        Y: =10
+                  - DataCardValue9:
+                      Control: ModernCombobox@1.1.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: =Parent.DisplayName
+                        DefaultSelectedItems: =[Parent.Default]
+                        DisplayMode: =Parent.DisplayMode
+                        Height: =66
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =Choices([@Transactions].'Product')
+                        SelectMultiple: =false
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =46
+                  - ErrorMessage9:
+                      Control: ModernText@1.0.0
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        Height: =30
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardValue9.Y + DataCardValue9.Height
+                  - StarVisible9:
+                      Control: ModernText@1.0.0
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        Color: =Color.Red
+                        Height: =DataCardKey9.Height
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey9.Y
+            - Quantity_DataCard1:
+                Control: TypedDataCard@1.0.7
+                Variant: ModernNumberEdit
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  DataField: ="Quantity"
+                  Default: =ThisItem.Quantity
+                  DisplayName: =DataSourceInfo([@Transactions],DataSourceInfo.DisplayName,'Quantity')
+                  Height: =105
+                  Max: =DataSourceInfo([@Transactions], DataSourceInfo.MaxValue, 'Quantity')
+                  Min: =DataSourceInfo([@Transactions], DataSourceInfo.MinValue, 'Quantity')
+                  Required: =false
+                  Update: =DataCardValue10.Value
+                  Width: =422
+                  X: =2
+                  Y: =0
+                Children:
+                  - DataCardKey10:
+                      Control: ModernText@1.0.0
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontWeight: =FontWeight.Semibold
+                        Height: =38
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Size: =20
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 48
+                        Wrap: =false
+                        X: =24
+                        Y: =10
+                  - DataCardValue10:
+                      Control: ModernNumberInput@1.1.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: =Parent.DisplayName
+                        Default: =Parent.Default
+                        DisplayMode: =Parent.DisplayMode
+                        Height: =62
+                        Max: =Parent.Max
+                        Min: =Parent.Min
+                        ValidationState: =If(IsBlank(Parent.Error), ValidationState.None, ValidationState.Error)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardKey10.Y + DataCardKey10.Height + 4
+                  - ErrorMessage10:
+                      Control: ModernText@1.0.0
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        Height: =30
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardValue10.Y + DataCardValue10.Height
+                  - StarVisible10:
+                      Control: ModernText@1.0.0
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        Color: =Color.Red
+                        Height: =DataCardKey10.Height
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey10.Y
+            - Adjustment Reason_DataCard1:
+                Control: TypedDataCard@1.0.7
+                Variant: ModernComboBoxEdit
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  DataField: ="AdjustmentReason"
+                  Default: =ThisItem.'Adjustment Reason'
+                  DisplayName: =DataSourceInfo([@Transactions],DataSourceInfo.DisplayName,'AdjustmentReason')
+                  Height: =138
+                  Required: =false
+                  Update: =DataCardValue14.Selected
+                  Width: =422
+                  X: =0
+                  Y: =1
+                Children:
+                  - DataCardKey14:
+                      Control: ModernText@1.0.0
+                      MetadataKey: FieldName
+                      Properties:
+                        AutoHeight: =true
+                        FontWeight: =FontWeight.Semibold
+                        Height: =44
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Size: =20
+                        Text: =Parent.DisplayName
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =10
+                  - DataCardValue14:
+                      Control: ModernCombobox@1.1.2
+                      MetadataKey: FieldValue
+                      Properties:
+                        AccessibleLabel: =Parent.DisplayName
+                        DefaultSelectedItems: =[Parent.Default]
+                        DisplayMode: =Parent.DisplayMode
+                        Height: =62
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =Choices([@Transactions].'AdjustmentReason')
+                        SelectMultiple: =false
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardKey14.Y + DataCardKey14.Height + 4
+                  - ErrorMessage14:
+                      Control: ModernText@1.0.0
+                      MetadataKey: ErrorMessage
+                      Properties:
+                        Height: =30
+                        Size: =14
+                        Text: =Parent.Error
+                        Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =Parent.Width - 48
+                        X: =24
+                        Y: =DataCardValue14.Y + DataCardValue14.Height
+                  - StarVisible14:
+                      Control: ModernText@1.0.0
+                      MetadataKey: FieldRequired
+                      Properties:
+                        Align: =Align.Center
+                        Color: =Color.Red
+                        Height: =DataCardKey14.Height
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Text: ="*"
+                        Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                        Width: =30
+                        Y: =DataCardKey14.Y
+      - Button2:
+          Control: ModernButton@1.0.0
+          Properties:
+            BasePaletteColor: =ctRed
+            Height: =44
+            OnSelect: =SubmitForm(FrmAudit)
+            Size: =20
+            Text: ="Submit"
+            Width: =209
+            X: =1095
+            Y: =687
+      - IconHome_1:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctRed
+            Icon: =Icon.Home
+            OnSelect: =Navigate(ScrHome)
+            X: =19
+            Y: =17
+      - Icon5:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctRed
+            Height: =65
+            Icon: =Icon.Reset
+            OnSelect: |-
+              =ResetForm(FrmAudit);
+              NewForm(FrmAudit);
+
+              Notify(
+                  "Audit form cleared.",
+                  NotificationType.Information
+              )
+            Width: =50
+            X: =1276
+            Y: =16

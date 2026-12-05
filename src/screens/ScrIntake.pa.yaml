@@ -1,0 +1,372 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  ScrIntake:
+    Properties:
+      Fill: =ctWhite
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - lblCareerThreadsIntake:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctText
+            Font: =Font.'Lato Black'
+            FontWeight: =FontWeight.Semibold
+            Height: =114
+            Size: =ctSizeTitle
+            Text: ="Career Threads Intake"
+            Width: =614
+            X: =384
+            Y: =18
+      - Gallery1:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextVariant_ver5.0
+          Properties:
+            BorderColor: =ctBorder
+            BorderThickness: =2
+            Height: =409
+            Items: =colIntakeBasket
+            TemplateSize: =97
+            Width: =1062
+            X: =23
+            Y: =332
+          Children:
+            - Trash:
+                Control: Classic/Icon@2.5.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Color: =RGBA(0, 18, 107, 1)
+                  Height: =49
+                  Icon: =Icon.Trash
+                  OnSelect: |-
+                    =Remove(
+                        colIntakeBasket,
+                        ThisItem
+                    )
+                  Width: =42
+                  X: =737
+                  Y: =27
+            - Title2:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =35
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =15
+                  Text: =ThisItem.ProductName
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =278
+                  X: =16
+                  Y: =34
+            - Subtitle2:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =15
+                  Text: =ThisItem.Source & " | Qty " & ThisItem.Quantity
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =263
+                  X: =370
+                  Y: =34
+            - Rectangle2:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =RGBA(0, 18, 107, 1)
+                  Height: =
+                  OnSelect: =Select(Parent)
+                  Visible: =ThisItem.IsSelected
+                  Width: =4
+      - dpdProducts:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            ChevronBackground: =ctRed
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            Height: =66
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Items: =Products
+            Items.Value: ={Name}
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 18, 107, 1)
+            Reset: =true
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(56, 96, 178, 1)
+            Width: =274
+            X: =140
+            Y: =177
+      - lblProduct:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            Height: =62
+            Size: =20
+            Text: ="Product:"
+            Width: =120
+            X: =8
+            Y: =183
+      - lblSource:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            Height: =60
+            Size: =20
+            Text: ="Source:"
+            Width: =120
+            X: =438
+            Y: =185
+      - dpdSource:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            ChevronBackground: =ctRed
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            Default: =""
+            Font: =Font.'Open Sans'
+            Height: =66
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Items: |-
+              =[
+                  "Employee Donation",
+                  "Student Donation",
+                  "Alumni Donation",
+                  "Value Village"
+              ]
+            Items.Value: =Value
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 18, 107, 1)
+            Reset: =true
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(56, 96, 178, 1)
+            Width: =272
+            X: =577
+            Y: =177
+      - lbl-IntakeQuantity:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            Height: =92
+            Size: =20
+            Text: ="Quantity:"
+            Width: =132
+            X: =878
+            Y: =164
+      - btnAddIntake:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ctRed
+            BorderThickness: =1
+            Color: =ctRed
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =ctWhite
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =ctRedDark
+            HoverFill: =ctPanel
+            OnSelect: |-
+              =If(
+                  IsBlank(
+                      LookUp(
+                          colIntakeBasket,
+                          ProductID = dpdProducts.Selected.ID &&
+                          Source = dpdSource.Selected.Value
+                      )
+                  ),
+
+                  Collect(
+                      colIntakeBasket,
+                      {
+                          ProductName: dpdProducts.Selected.Name,
+                          ProductID: dpdProducts.Selected.ID,
+                          AllocationType: dpdProducts.Selected.AllocationType,
+                          Source: dpdSource.Selected.Value,
+                          Quantity: Value(txtIntakeQuantity.Text)
+                      }
+                  ),
+
+                  Patch(
+                      colIntakeBasket,
+                      LookUp(
+                          colIntakeBasket,
+                          ProductID = dpdProducts.Selected.ID &&
+                          Source = dpdSource.Selected.Value
+                      ),
+                      {
+                          Quantity:
+                              LookUp(
+                                  colIntakeBasket,
+                                  ProductID = dpdProducts.Selected.ID &&
+                                  Source = dpdSource.Selected.Value
+                              ).Quantity +
+                              Value(txtIntakeQuantity.Text)
+                      }
+                  )
+              );
+
+              Reset(txtIntakeQuantity)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Add Item"
+            X: =1168
+            Y: =194
+      - txtItemsToAdd:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctRed
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Semibold
+            Height: =55
+            Size: =ctSizeHeader
+            Text: ="Intake Basket"
+            Width: =225
+            X: =577
+            Y: =277
+      - '- - - - 1':
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctBorder
+            Font: =Font.'Open Sans'
+            Height: =38
+            Text: ="- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -"
+            Width: =554
+            X: =23
+            Y: =288
+      - '- - - - 2':
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctBorder
+            Font: =Font.'Open Sans'
+            Height: =44
+            Text: ="- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -"
+            Width: =554
+            X: =802
+            Y: =282
+      - txtIntakeQuantity:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =ctBorder
+            Default: =""
+            Font: =Font.'Open Sans'
+            Height: =66
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Reset: =true
+            Width: =122
+            X: =1010
+            Y: =177
+      - btnCompIntake:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ctRed
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =ctRed
+            Font: =Font.'Open Sans'
+            Height: =52
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ctRedDark
+            OnSelect: |-
+              =ForAll(
+                  colIntakeBasket As b,
+                  Patch(
+                      Transactions,
+                      Defaults(Transactions),
+                      {
+                          Product: {
+                              Id: b.ProductID,
+                              Value: b.ProductName
+                          },
+
+                          'Allocation Type':
+                              LookUp(
+                                  Products,
+                                  ID = b.ProductID
+                              ).AllocationType,
+
+                          Quantity: b.Quantity,
+
+                          Source: {
+                              Value: b.Source
+                          },
+
+                          'Transaction Type': {
+                              Value: "Intake"
+                          },
+
+                          'Transaction Date': Today(),
+
+                          SemesterCode:
+                              Text(Today(),"yyyy") &
+                              If(
+                                  Month(Today()) <= 4,
+                                  "W",
+                                  If(
+                                      Month(Today()) <= 8,
+                                      "S",
+                                      "F"
+                                  )
+                              )
+                      }
+                  )
+              );
+
+              Clear(colIntakeBasket);
+
+              Reset(txtIntakeQuantity);
+
+              Notify(
+                  "Intake Complete",
+                  NotificationType.Success
+              )
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Complete Intake"
+            Width: =220
+            X: =1108
+            Y: =689
+      - Icon6_1:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =ctRed
+            Icon: =Icon.Home
+            OnSelect: =Navigate(ScrHome)
+            X: =19
+            Y: =17
