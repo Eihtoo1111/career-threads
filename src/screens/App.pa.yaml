@@ -8,5 +8,5 @@
 # ************************************************************************************************
 App:
   Properties:
-    Formulas: =ctRed = ColorValue("#DA291C"); ctRedDark = ColorValue("#CD161B"); ctWhite = Color.White; ctPanel = ColorValue("#F5F5F5"); ctBorder = ColorValue("#D9DAD6"); ctText = ColorValue("#333333"); ctTextMuted = ColorValue("#626466"); ctSuccess = ColorValue("#2E7D32"); ctFont = Font.'Open Sans'; ctSizeTitle = 30; ctSizeHeader = 20; ctSizeBody = 16; ctSizeSmall = 14; ctMargin = 24; ctGap = 16; ctRadius = 6; ctButtonHeight = 40;
+    Formulas: =ctRed = ColorValue("#DA291C"); ctRedDark = ColorValue("#CD161B"); ctWhite = Color.White; ctPanel = ColorValue("#F5F5F5"); ctBorder = ColorValue("#D9DAD6"); ctText = ColorValue("#333333"); ctTextMuted = ColorValue("#626466"); ctSuccess = ColorValue("#2E7D32"); ctFont = Font.'Open Sans'; ctSizeTitle = 30; ctSizeHeader = 20; ctSizeBody = 16; ctSizeSmall = 14; ctMargin = 24; ctGap = 16; ctRadius = 6; ctButtonHeight = 40; ctBg = ColorValue("#EEF0F2"); ctDark = ColorValue("#262626"); ctRedLight = ColorValue("#FBE9E8"); ctBorderStrong = ColorValue("#8C8F91"); ctHeaderHeight = 76;
     Theme: =PowerAppsTheme

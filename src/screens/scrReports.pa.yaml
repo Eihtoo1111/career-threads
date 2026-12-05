@@ -1,31 +1,36 @@
-# ************************************************************************************************
-# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
-# Use the maker portal to create and edit your Power Apps.
-# 
-# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
-# 
-# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
-# ************************************************************************************************
 Screens:
   scrReports:
     Properties:
-      Fill: =ctWhite
-      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      Fill: =ctBg
+      LoadingSpinnerColor: =ctRed
     Children:
+      - hdrBar_scrReports:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderThickness: =0
+            Fill: =ctRed
+            Height: =ctHeaderHeight
+            Width: =Parent.Width
+            X: =0
+            Y: =0
       - TextReports:
           Control: ModernText@1.0.0
           Properties:
             Align: =Align.Center
+            Color: =ctWhite
+            Font: =ctFont
             FontWeight: =FontWeight.Semibold
-            Height: =74
-            Size: =40
-            Text: ="Reports"
-            Width: =210
-            X: =567
-            Y: =24
+            Height: =ctHeaderHeight
+            PaddingTop: =14
+            Size: =ctSizeTitle * 4 / 3
+            Text: ="Career Threads – Reports"
+            Width: =Parent.Width - 160
+            X: =80
+            Y: =0
       - CardLowStock:
           Control: ModernCard@1.3.0
           Properties:
+            Fill: =ctWhite
             HeaderImage: =""
             Height: =80
             Image: =""
@@ -38,6 +43,7 @@ Screens:
       - CardNoStock:
           Control: ModernCard@1.3.0
           Properties:
+            Fill: =ctWhite
             HeaderImage: =""
             Height: =80
             Image: =""
@@ -50,6 +56,7 @@ Screens:
       - CardDiscrepancies:
           Control: ModernCard@1.3.0
           Properties:
+            Fill: =ctWhite
             HeaderImage: =""
             Height: =80
             Image: =""
@@ -71,7 +78,9 @@ Screens:
                 Control: Gallery@2.15.0
                 Variant: BrowseLayout_Vertical_TwoTextVariant_ver5.0
                 Properties:
-                  BorderColor: =RGBA(0, 18, 107, 1)
+                  BorderColor: =ctBorder
+                  BorderThickness: =1
+                  Fill: =ctWhite
                   Height: =Parent.Height
                   Items: |-
                     =Filter(
@@ -84,9 +93,9 @@ Screens:
                   - Title14:
                       Control: Label@2.5.1
                       Properties:
-                        BorderColor: =RGBA(0, 0, 0, 1)
-                        Color: =RGBA(50, 49, 48, 1)
-                        Font: =Font.'Open Sans'
+                        BorderColor: =ctBorder
+                        Color: =ctText
+                        Font: =ctFont
                         FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
                         Height: =Self.Size * 1.8
                         OnSelect: =Select(Parent)
@@ -94,7 +103,7 @@ Screens:
                         PaddingLeft: =0
                         PaddingRight: =0
                         PaddingTop: =0
-                        Size: =14
+                        Size: =ctSizeSmall
                         Text: =ThisItem.Title
                         VerticalAlign: =VerticalAlign.Top
                         Width: =Parent.TemplateWidth - 86
@@ -104,8 +113,9 @@ Screens:
                       Control: Label@2.5.1
                       Properties:
                         AutoHeight: =true
-                        BorderColor: =RGBA(0, 0, 0, 1)
-                        Font: =Font.'Open Sans'
+                        BorderColor: =ctBorder
+                        Color: =ctText
+                        Font: =ctFont
                         FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
                         Height: =27
                         OnSelect: =Select(Parent)
@@ -113,9 +123,8 @@ Screens:
                         PaddingLeft: =0
                         PaddingRight: =0
                         PaddingTop: =0
-                        Size: =15
-                        Text: |-
-                          ="Physical: " & ThisItem.'Physical Quantity'
+                        Size: =ctSizeBody
+                        Text: "=\"Physical: \" & ThisItem.'Physical Quantity'"
                         VerticalAlign: =VerticalAlign.Top
                         Width: =107
                         X: =16
@@ -123,8 +132,8 @@ Screens:
                   - Separator14_1:
                       Control: Rectangle@2.3.0
                       Properties:
-                        BorderColor: =RGBA(0, 18, 107, 1)
-                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =ctBorder
+                        Fill: =ctWhite
                         Height: =8
                         OnSelect: =Select(Parent)
                         Width: =Parent.TemplateWidth
@@ -132,8 +141,8 @@ Screens:
                   - Rectangle14:
                       Control: Rectangle@2.3.0
                       Properties:
-                        BorderColor: =RGBA(0, 18, 107, 1)
-                        Fill: =RGBA(0, 18, 107, 1)
+                        BorderColor: =ctBorder
+                        Fill: =ctDark
                         Height: =
                         OnSelect: =Select(Parent)
                         Visible: =ThisItem.IsSelected
@@ -142,11 +151,12 @@ Screens:
                       Control: ModernText@1.0.0
                       Properties:
                         AutoHeight: =true
+                        Color: =ctText
+                        Font: =ctFont
                         Height: =34
                         OnSelect: =Select(Parent)
-                        Size: =20
-                        Text: |-
-                          ="Expected: " & ThisItem.'Expected Quantity'
+                        Size: =ctSizeHeader
+                        Text: "=\"Expected: \" & ThisItem.'Expected Quantity'"
                         Width: =130
                         X: =141
                         Y: =36
@@ -163,7 +173,9 @@ Screens:
                 Control: Gallery@2.15.0
                 Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
                 Properties:
-                  BorderColor: =RGBA(0, 18, 107, 1)
+                  BorderColor: =ctBorder
+                  BorderThickness: =1
+                  Fill: =ctWhite
                   Height: =Parent.Height
                   Items: |-
                     =Filter(
@@ -175,9 +187,9 @@ Screens:
                   - Title18:
                       Control: Label@2.5.1
                       Properties:
-                        BorderColor: =RGBA(0, 0, 0, 1)
-                        Color: =RGBA(50, 49, 48, 1)
-                        Font: =Font.'Open Sans'
+                        BorderColor: =ctBorder
+                        Color: =ctText
+                        Font: =ctFont
                         FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
                         Height: =Self.Size * 1.8
                         OnSelect: =Select(Parent)
@@ -185,7 +197,7 @@ Screens:
                         PaddingLeft: =0
                         PaddingRight: =0
                         PaddingTop: =0
-                        Size: =14
+                        Size: =ctSizeSmall
                         Text: =ThisItem.Title
                         VerticalAlign: =VerticalAlign.Top
                         Width: =Parent.TemplateWidth - 86
@@ -194,8 +206,8 @@ Screens:
                   - Separator14:
                       Control: Rectangle@2.3.0
                       Properties:
-                        BorderColor: =RGBA(0, 18, 107, 1)
-                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =ctBorder
+                        Fill: =ctWhite
                         Height: =8
                         OnSelect: =Select(Parent)
                         Width: =Parent.TemplateWidth
@@ -203,8 +215,8 @@ Screens:
                   - Rectangle18:
                       Control: Rectangle@2.3.0
                       Properties:
-                        BorderColor: =RGBA(0, 18, 107, 1)
-                        Fill: =RGBA(0, 18, 107, 1)
+                        BorderColor: =ctBorder
+                        Fill: =ctDark
                         Height: =Parent.TemplateHeight - Separator14.Height
                         OnSelect: =Select(Parent)
                         Visible: =ThisItem.IsSelected
@@ -213,11 +225,12 @@ Screens:
                       Control: ModernText@1.0.0
                       Properties:
                         AutoHeight: =true
+                        Color: =ctText
+                        Font: =ctFont
                         Height: =29
                         OnSelect: =Select(Parent)
-                        Size: =20
-                        Text: |-
-                          ="Expected: " & ThisItem.'Expected Quantity'
+                        Size: =ctSizeHeader
+                        Text: "=\"Expected: \" & ThisItem.'Expected Quantity'"
                         Width: =136
                         X: =172
                         Y: =38
@@ -225,11 +238,12 @@ Screens:
                       Control: ModernText@1.0.0
                       Properties:
                         AutoHeight: =true
+                        Color: =ctText
+                        Font: =ctFont
                         Height: =30
                         OnSelect: =Select(Parent)
-                        Size: =20
-                        Text: |-
-                          ="Physical: " & ThisItem.'Physical Quantity'
+                        Size: =ctSizeHeader
+                        Text: "=\"Physical: \" & ThisItem.'Physical Quantity'"
                         Width: =145
                         X: =15
                         Y: =37
@@ -246,7 +260,9 @@ Screens:
                 Control: Gallery@2.15.0
                 Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
                 Properties:
-                  BorderColor: =RGBA(0, 18, 107, 1)
+                  BorderColor: =ctBorder
+                  BorderThickness: =1
+                  Fill: =ctWhite
                   Height: =Parent.Height
                   Items: |-
                     =Filter(
@@ -262,9 +278,9 @@ Screens:
                   - Title21:
                       Control: Label@2.5.1
                       Properties:
-                        BorderColor: =RGBA(0, 0, 0, 1)
-                        Color: =RGBA(50, 49, 48, 1)
-                        Font: =Font.'Open Sans'
+                        BorderColor: =ctBorder
+                        Color: =ctText
+                        Font: =ctFont
                         FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
                         Height: =28
                         OnSelect: =Select(Parent)
@@ -272,7 +288,7 @@ Screens:
                         PaddingLeft: =0
                         PaddingRight: =0
                         PaddingTop: =0
-                        Size: =14
+                        Size: =ctSizeSmall
                         Text: =ThisItem.Title
                         VerticalAlign: =VerticalAlign.Top
                         Width: =296
@@ -280,8 +296,8 @@ Screens:
                   - Separator17:
                       Control: Rectangle@2.3.0
                       Properties:
-                        BorderColor: =RGBA(0, 18, 107, 1)
-                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =ctBorder
+                        Fill: =ctWhite
                         Height: =8
                         OnSelect: =Select(Parent)
                         Width: =Parent.TemplateWidth
@@ -289,8 +305,8 @@ Screens:
                   - Rectangle21:
                       Control: Rectangle@2.3.0
                       Properties:
-                        BorderColor: =RGBA(0, 18, 107, 1)
-                        Fill: =RGBA(0, 18, 107, 1)
+                        BorderColor: =ctBorder
+                        Fill: =ctDark
                         Height: =Parent.TemplateHeight - Separator17.Height
                         OnSelect: =Select(Parent)
                         Visible: =ThisItem.IsSelected
@@ -301,12 +317,13 @@ Screens:
                         AutoHeight: =true
                         Color: |-
                           =If(
-                              ThisItem.'Expected Quantity' > ThisItem.'Physical Quantity', Color.Red,
+                              ThisItem.'Expected Quantity' > ThisItem.'Physical Quantity', ctRed,
                               ThisItem.'Expected Quantity' < ThisItem.'Physical Quantity', Color.DarkOrange,
                               Color.DarkGreen
                           )
+                        Font: =ctFont
                         OnSelect: =Select(Parent)
-                        Size: =20
+                        Size: =ctSizeHeader
                         Text: |-
                           =If(
                               ThisItem.'Expected Quantity' > ThisItem.'Physical Quantity',
@@ -320,9 +337,11 @@ Screens:
       - IconHome_2:
           Control: Classic/Icon@2.5.0
           Properties:
-            BorderColor: =RGBA(0, 18, 107, 1)
-            Color: =ctRed
+            BorderColor: =ctBorder
+            Color: =ctWhite
+            Height: =44
             Icon: =Icon.Home
             OnSelect: =Navigate(ScrHome)
-            X: =19
-            Y: =17
+            Width: =44
+            X: =ctMargin
+            Y: =(ctHeaderHeight - 44) / 2

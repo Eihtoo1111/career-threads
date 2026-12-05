@@ -77,6 +77,15 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
 ### 🟡 B-9 Reports: Discrepancies card does nothing
 - `CardDiscrepancies` has no OnSelect, and `varReport` is set but never used. Either wire up the drill-down or remove it.
 
+### 🟠 B-11 Inventory can show negative stock
+- **Where:** ScrInventory, Physical Count column.
+- **Impact:** F_Jackets - S (5-7) shows −2: 28 received, 30 checked out. Either checkouts were allowed with no stock, or some intake was never recorded.
+- **Fix:** Add a stock check to Add Item and Checkout: `available = Intake + AuditAdjustment − Checkout (+ Return)`. Block when the basket would exceed it. Then reconcile the existing data with an Audit adjustment.
+
+### 🟡 B-12 Home: the red edge of the Inventory card opens Student Registration
+- **Where:** `ScrHome.Rectangle7_1.OnSelect = Navigate(scrRegisterStudent)`. It should be `Navigate(ScrInventory)`.
+- The red edge of the Intake card (`Rectangle7_4`) has no OnSelect at all.
+
 ### ⚪ B-10 Eligibility is only checked at registration
 - The ID regex runs only when a student is created. Checkout trusts whatever is in the Students list. This is fine as long as the list is curated. Note it for the handover.
 
@@ -84,22 +93,27 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
 
 ## 🎨 UI / Standardization (Team)
 
-### 🟠 U-1 Seneca branding on every screen
-- Replace the hardcoded colours with the `ct*` tokens from `App.Formulas`:
-  - RGBA navy `(0,18,107)`
-  - `Color.Purple` on `btnregisterstudent`
-  - `Color.Red` / `Color.Black` on the usage labels
-- Primary actions use `ctRed` fill with `ctWhite` text. Secondary actions use a white fill, `ctRed` border and `ctRed` text.
+### ✅ U-1 Seneca branding on every screen: done 2026-12-05 (saved draft, **not published**)
+- All hardcoded navy, purple and blue values are replaced with `ct*` tokens.
+- Red header bar, light grey background, white panels and cards, dark section bands. See `docs/style-guide.md`.
 
-### 🟠 U-2 Consistent layout
-- **Same header on every screen:** a red bar with Home icon, title and reset. Build it as a **component** (or copy one group) so it is defined once.
-- **Same button style:** height `ctButtonHeight`, radius `ctRadius`, font `ctFont`, size `ctSizeBody`.
-- **Same spacing:** `ctMargin` outer padding and `ctGap` between controls.
-- **Same fonts:** `ctFont` everywhere, sizes from `ctSizeTitle`, `ctSizeHeader`, `ctSizeBody` and `ctSizeSmall` only. Labels are currently a mix of sizes 17, 30 and others.
-- **Same title format:** "Career Threads – <Screen>", in `ctSizeTitle`.
+### ✅ U-2 Consistent layout: done 2026-12-05 (saved draft, **not published**)
+- Same header on every screen.
+- Same title format: "Career Threads – <Screen>".
+- Open Sans everywhere, using only 4 font sizes.
+- Primary and secondary button styles; consistent inputs and dropdowns.
+
+### 🟡 U-4 Styling follow-ups
+- The modern controls (Return/Checkout name inputs, Audit form, Home cards) still follow the default purple-blue Fluent theme for some details, such as grey input fills and focus colour. Possible fixes:
+  - Use a custom Seneca modern theme.
+  - Or swap these for classic controls.
+- The section bands on Checkout ("Student Information"…) are view-only text inputs, so Tab moves focus into them. Replace them with labels.
+- Home has a large gap between the header and the cards. Move the cards up, or add a short welcome line.
+- Return: the "Student Information" values sit in grey boxes, while Checkout shows them as plain text. Align the two.
 
 ### 🟡 U-3 Accessibility (App Checker)
-- Add `AccessibleLabel` to 95 controls, and fix 45 TabIndex and 16 FocusBorder issues. This is cheap to do during the U-1/U-2 pass.
+- After the restyle, App Checker reports 254 accessibility items (the new header and panel shapes added some).
+- Add `AccessibleLabel` to all controls, and fix TabIndex and FocusBorder.
 
 ---
 
@@ -118,10 +132,10 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
 
 ## Suggested order
 
-1. **B-1** and **B-2**: limits break without them, and the B-1 date bug hits on 2027-01-01.
+1. **B-1** and **B-2**: limits break without them, and the B-1 date bug hits on 2027-01-01. Also **B-11**: stock can go negative.
 2. **B-3**, **B-8**, **B-6**: small and visible to users.
 3. **B-5**, inventory delegation.
-4. **U-1**, **U-2**, **U-3** in one styling pass.
+4. ~~U-1, U-2~~ (done, waiting to be published), then **U-4** and **U-3**.
 5. **B-4**, after the team decides how returns should work.
 6. Cleanup and handover.
 

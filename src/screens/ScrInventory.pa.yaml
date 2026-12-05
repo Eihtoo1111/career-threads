@@ -1,38 +1,50 @@
-# ************************************************************************************************
-# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
-# Use the maker portal to create and edit your Power Apps.
-# 
-# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
-# 
-# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
-# ************************************************************************************************
 Screens:
   ScrInventory:
     Properties:
-      Fill: =ctWhite
-      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      Fill: =ctBg
+      LoadingSpinnerColor: =ctRed
     Children:
+      - hdrBar_ScrInventory:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderThickness: =0
+            Fill: =ctRed
+            Height: =ctHeaderHeight
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+      - pnlContent_ScrInventory:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =ctBorder
+            BorderThickness: =1
+            Fill: =ctWhite
+            Height: =Parent.Height - ctHeaderHeight - 2 * ctGap
+            Width: =Parent.Width - 2 * ctMargin
+            X: =ctMargin
+            Y: =ctHeaderHeight + ctGap
       - Label6:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Center
-            BorderColor: =RGBA(0, 0, 0, 1)
-            BorderStyle: =BorderStyle.Dashed
-            Color: =ctText
-            Font: =Font.'Open Sans'
+            Color: =ctWhite
+            Font: =ctFont
             FontWeight: =FontWeight.Semibold
-            Height: =80
+            Height: =ctHeaderHeight
             Size: =ctSizeTitle
-            Text: ="Career Threads Inventory"
-            Width: =524
-            X: =414
-            Y: =12
+            Text: ="Career Threads – Inventory"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =Parent.Width - 160
+            X: =80
+            Y: =0
       - galInventory:
           Control: Gallery@2.15.0
           Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
           Properties:
-            BorderColor: =RGBA(0, 18, 107, 1)
-            Height: =473
+            BorderColor: =ctBorder
+            BorderThickness: =1
+            Fill: =ctWhite
+            Height: =456
             Items: |-
               =Filter(
                   Products,
@@ -51,9 +63,9 @@ Screens:
             - Title3:
                 Control: Label@2.5.1
                 Properties:
-                  BorderColor: =RGBA(0, 0, 0, 1)
-                  Color: =RGBA(50, 49, 48, 1)
-                  Font: =Font.'Open Sans'
+                  BorderColor: =ctBorder
+                  Color: =ctText
+                  Font: =ctFont
                   FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
                   Height: =51
                   OnSelect: =Select(Parent)
@@ -61,7 +73,7 @@ Screens:
                   PaddingLeft: =0
                   PaddingRight: =0
                   PaddingTop: =0
-                  Size: =14
+                  Size: =ctSizeSmall
                   Text: =ThisItem.Name
                   VerticalAlign: =VerticalAlign.Top
                   Width: =313
@@ -71,14 +83,14 @@ Screens:
                 Control: Label@2.5.1
                 Properties:
                   Align: =Align.Center
-                  BorderColor: =RGBA(0, 0, 0, 1)
+                  BorderColor: =ctBorder
                   Color: |-
                     =If(
                         Value(Self.Text) < 0,
-                        Color.Red,
-                        Color.Black
+                        ctRed,
+                        ctText
                     )
-                  Font: =Font.'Open Sans'
+                  Font: =ctFont
                   FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
                   Height: =59
                   OnSelect: =Select(Parent)
@@ -86,7 +98,7 @@ Screens:
                   PaddingLeft: =0
                   PaddingRight: =0
                   PaddingTop: =0
-                  Size: =15
+                  Size: =ctSizeBody
                   Text: |-
                     =Sum(
                         Filter(
@@ -105,8 +117,8 @@ Screens:
             - Rectangle3:
                 Control: Rectangle@2.3.0
                 Properties:
-                  BorderColor: =RGBA(0, 18, 107, 1)
-                  Fill: =RGBA(0, 18, 107, 1)
+                  BorderColor: =ctBorder
+                  Fill: =ctDark
                   Height: =
                   OnSelect: =Select(Parent)
                   Visible: =ThisItem.IsSelected
@@ -115,17 +127,17 @@ Screens:
                 Control: Label@2.5.1
                 Properties:
                   Align: =Align.Center
-                  BorderColor: =RGBA(0, 18, 107, 1)
+                  BorderColor: =ctBorder
                   Color: |-
                     =If(
                         Value(Self.Text) < 0,
-                        Color.Red,
-                        Color.Black
+                        ctRed,
+                        ctText
                     )
-                  Font: =Font.'Open Sans'
+                  Font: =ctFont
                   Height: =54
                   OnSelect: =Select(Parent)
-                  Size: =15
+                  Size: =ctSizeBody
                   Text: |-
                     =Sum(
                         Filter(
@@ -142,16 +154,16 @@ Screens:
                 Control: Label@2.5.1
                 Properties:
                   Align: =Align.Center
-                  BorderColor: =RGBA(0, 18, 107, 1)
+                  BorderColor: =ctBorder
                   Color: |-
                     =If(
                         Value(Self.Text) < 0,
-                        Color.Red,
-                        Color.Black
+                        ctRed,
+                        ctText
                     )
-                  Font: =Font.'Open Sans'
+                  Font: =ctFont
                   Height: =59
-                  Size: =15
+                  Size: =ctSizeBody
                   Text: |-
                     =Sum(
                         Filter(
@@ -187,25 +199,34 @@ Screens:
       - txtInventorySearch:
           Control: Classic/TextInput@2.3.2
           Properties:
-            BorderColor: =ctBorder
+            BorderColor: =ctBorderStrong
+            BorderThickness: =1
+            Color: =ctText
             Default: =""
-            Font: =Font.'Open Sans'
+            Fill: =ctWhite
+            FocusedBorderColor: =ctRed
+            FocusedBorderThickness: =2
+            Font: =ctFont
             Height: =80
             HintText: ="Search Inventory..."
-            HoverBorderColor: =RGBA(0, 18, 107, 1)
-            HoverFill: =RGBA(186, 202, 226, 1)
+            HoverBorderColor: =ctRed
+            HoverFill: =ctWhite
             OnSelect: =
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
             Reset: =true
-            Size: =20
+            Size: =ctSizeBody
             Width: =576
             X: =388
             Y: =128
       - Label11:
           Control: Label@2.5.1
           Properties:
-            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderColor: =ctBorder
             Color: =ctRed
-            Font: =Font.'Open Sans'
+            Font: =ctFont
             FontWeight: =FontWeight.Semibold
             Size: =ctSizeBody
             Text: ="Product "
@@ -216,9 +237,9 @@ Screens:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Center
-            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderColor: =ctBorder
             Color: =ctRed
-            Font: =Font.'Open Sans'
+            Font: =ctFont
             FontWeight: =FontWeight.Semibold
             Size: =ctSizeBody
             Text: ="Received"
@@ -229,9 +250,9 @@ Screens:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Center
-            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderColor: =ctBorder
             Color: =ctRed
-            Font: =Font.'Open Sans'
+            Font: =ctFont
             FontWeight: =FontWeight.Semibold
             Size: =ctSizeBody
             Text: ="Checked Out"
@@ -242,9 +263,9 @@ Screens:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Center
-            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderColor: =ctBorder
             Color: =ctRed
-            Font: =Font.'Open Sans'
+            Font: =ctFont
             FontWeight: =FontWeight.Semibold
             Size: =ctSizeBody
             Text: ="Physical Count"
@@ -254,9 +275,11 @@ Screens:
       - NavHomeInven:
           Control: Classic/Icon@2.5.0
           Properties:
-            BorderColor: =RGBA(0, 18, 107, 1)
-            Color: =ctRed
+            BorderColor: =ctBorder
+            Color: =ctWhite
+            Height: =44
             Icon: =Icon.Home
             OnSelect: =Navigate(ScrHome)
-            X: =19
-            Y: =17
+            Width: =44
+            X: =ctMargin
+            Y: =(ctHeaderHeight - 44) / 2

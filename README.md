@@ -17,7 +17,7 @@ A Power Apps canvas app for Seneca Polytechnic's Career Threads program. Staff u
 | App ID | `d4feb6bb-8f0a-479c-b3c9-4277aeda2806` |
 | Environment | `Default-eb34f74a-58e7-4a8b-9e59-433e4c412757` (Seneca tenant) |
 | Owner | Ren Wynter |
-| Snapshot in this repo | **Published version 131**, saved 2026-12-05 06:00 UTC |
+| Snapshot in this repo | Published v131 + the Seneca restyle (saved draft, not yet published), 2026-12-05 |
 
 Studio allows only one editor at a time, so coordinate before you open the app for editing.
 
@@ -30,6 +30,9 @@ docs/
   data-model.md            the lists, their columns, business rules and limits
   connections-check.md     connection verification (2026-12-05), with no changes made
   status.md                current progress, screen by screen
+  style-guide.md           Seneca colours, fonts and building blocks used in the app
+tools/
+  restyle.py               applies the style guide to exported screen YAML
 src/
   screens/*.pa.yaml        app source exported from v131 (App formulas + every screen)
   AppCheckerResult.sarif   App Checker output for v131 (delegation, accessibility, etc.)

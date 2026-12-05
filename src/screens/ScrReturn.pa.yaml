@@ -1,38 +1,50 @@
-# ************************************************************************************************
-# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
-# Use the maker portal to create and edit your Power Apps.
-# 
-# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
-# 
-# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
-# ************************************************************************************************
 Screens:
   ScrReturn:
     Properties:
-      Fill: =ctWhite
-      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      Fill: =ctBg
+      LoadingSpinnerColor: =ctRed
     Children:
+      - hdrBar_ScrReturn:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderThickness: =0
+            Fill: =ctRed
+            Height: =ctHeaderHeight
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+      - pnlContent_ScrReturn:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =ctBorder
+            BorderThickness: =1
+            Fill: =ctWhite
+            Height: =Parent.Height - ctHeaderHeight - 2 * ctGap
+            Width: =Parent.Width - 2 * ctMargin
+            X: =ctMargin
+            Y: =ctHeaderHeight + ctGap
       - txtReturnHEading:
           Control: ModernText@1.0.0
           Properties:
             Align: =Align.Center
             AutoHeight: =true
-            BorderColor: =RGBA(184, 0, 0, 1)
-            BorderStyle: =BorderStyle.Dashed
-            BorderThickness: =0
+            Color: =ctWhite
+            Font: =ctFont
             FontWeight: =FontWeight.Semibold
-            Height: =60
-            Size: =40
-            Text: ="Student Return"
-            Width: =600
-            X: =383
-            Y: =12
+            Height: =ctHeaderHeight
+            PaddingTop: =14
+            Size: =ctSizeTitle * 4 / 3
+            Text: ="Career Threads – Student Return"
+            Width: =Parent.Width - 160
+            X: =80
+            Y: =0
       - GalItemsReceived:
           Control: Gallery@2.15.0
           Variant: BrowseLayout_Vertical_TwoTextVariant_ver5.0
           Properties:
-            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderColor: =ctBorder
             BorderThickness: =2
+            Fill: =ctWhite
             Height: =319
             Items: |-
               =Filter(
@@ -53,9 +65,9 @@ Screens:
             - Title9:
                 Control: Label@2.5.1
                 Properties:
-                  BorderColor: =RGBA(0, 0, 0, 1)
-                  Color: =RGBA(50, 49, 48, 1)
-                  Font: =Font.'Open Sans'
+                  BorderColor: =ctBorder
+                  Color: =ctText
+                  Font: =ctFont
                   FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
                   Height: =46
                   OnSelect: =Select(Parent)
@@ -63,7 +75,7 @@ Screens:
                   PaddingLeft: =0
                   PaddingRight: =0
                   PaddingTop: =0
-                  Size: =14
+                  Size: =ctSizeSmall
                   Text: |-
                     =ThisItem.Product.Value &
                     " | " &
@@ -77,8 +89,9 @@ Screens:
             - Subtitle8:
                 Control: Label@2.5.1
                 Properties:
-                  BorderColor: =RGBA(0, 0, 0, 1)
-                  Font: =Font.'Open Sans'
+                  BorderColor: =ctBorder
+                  Color: =ctText
+                  Font: =ctFont
                   FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
                   Height: =Self.Size * 1.8
                   OnSelect: =Select(Parent)
@@ -86,7 +99,7 @@ Screens:
                   PaddingLeft: =0
                   PaddingRight: =0
                   PaddingTop: =0
-                  Size: =12
+                  Size: =ctSizeSmall
                   Text: =ThisItem.Title
                   VerticalAlign: =VerticalAlign.Top
                   Width: =Title9.Width
@@ -95,8 +108,8 @@ Screens:
             - Separator6:
                 Control: Rectangle@2.3.0
                 Properties:
-                  BorderColor: =RGBA(0, 18, 107, 1)
-                  Fill: =RGBA(255, 255, 255, 1)
+                  BorderColor: =ctBorder
+                  Fill: =ctWhite
                   Height: =8
                   OnSelect: =Select(Parent)
                   Width: =Parent.TemplateWidth
@@ -104,8 +117,8 @@ Screens:
             - Rectangle10:
                 Control: Rectangle@2.3.0
                 Properties:
-                  BorderColor: =RGBA(0, 18, 107, 1)
-                  Fill: =RGBA(0, 18, 107, 1)
+                  BorderColor: =ctBorder
+                  Fill: =ctDark
                   Height: =Parent.TemplateHeight - Separator6.Height
                   OnSelect: =Select(Parent)
                   Visible: =ThisItem.IsSelected
@@ -113,11 +126,13 @@ Screens:
       - txtID:
           Control: ModernText@1.0.0
           Properties:
+            Color: =ctText
+            Font: =ctFont
             Height: =65
-            Size: =25
+            Size: =ctSizeHeader
             Text: ="Student ID"
-            Width: =135
-            X: =4
+            Width: =125
+            X: =32
             Y: =100
       - txtStudentSearch:
           Control: ModernTextInput@1.1.2
@@ -130,8 +145,8 @@ Screens:
       - btnFindStudentID:
           Control: Classic/Icon@2.5.0
           Properties:
-            BorderColor: =RGBA(0, 18, 107, 1)
-            Color: =RGBA(0, 18, 107, 1)
+            BorderColor: =ctBorder
+            Color: =ctRed
             Height: =50
             Icon: =Icon.Search
             OnSelect: |-
@@ -164,8 +179,10 @@ Screens:
       - txtName:
           Control: ModernText@1.0.0
           Properties:
+            Color: =ctText
+            Font: =ctFont
             Height: =48
-            Size: =25
+            Size: =ctSizeHeader
             Text: ="Student Name"
             Width: =180
             X: =587
@@ -180,8 +197,8 @@ Screens:
       - btnFindStudentName:
           Control: Classic/Icon@2.5.0
           Properties:
-            BorderColor: =RGBA(0, 18, 107, 1)
-            Color: =RGBA(0, 18, 107, 1)
+            BorderColor: =ctBorder
+            Color: =ctRed
             Height: =48
             Icon: =Icon.Search
             OnSelect: |-
@@ -209,12 +226,14 @@ Screens:
           Control: ModernText@1.0.0
           Properties:
             Align: =Align.Center
-            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderColor: =ctBorder
             BorderStyle: =BorderStyle.Dashed
             BorderThickness: =0
+            Color: =ctText
+            Font: =ctFont
             FontWeight: =FontWeight.Semibold
             Height: =63
-            Size: =35
+            Size: =ctSizeTitle
             Text: ="Student Information"
             Width: =500
             X: =444
@@ -222,9 +241,11 @@ Screens:
       - txtNameDisplay:
           Control: ModernText@1.0.0
           Properties:
-            Fill: =Color.AntiqueWhite
+            Color: =ctText
+            Fill: =ctPanel
+            Font: =ctFont
             Height: =52
-            Size: =25
+            Size: =ctSizeHeader
             Text: |-
               ="Name: " &
               varSelectedStudent.'First Name' &
@@ -236,9 +257,11 @@ Screens:
       - txtIDDisplay:
           Control: ModernText@1.0.0
           Properties:
-            Fill: =Color.AntiqueWhite
+            Color: =ctText
+            Fill: =ctPanel
+            Font: =ctFont
             Height: =49
-            Size: =25
+            Size: =ctSizeHeader
             Text: |-
               ="Student ID: " &
               varSelectedStudent.StudentID
@@ -249,12 +272,14 @@ Screens:
           Control: ModernText@1.0.0
           Properties:
             Align: =Align.Center
-            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderColor: =ctBorder
             BorderStyle: =BorderStyle.Dashed
             BorderThickness: =0
+            Color: =ctText
+            Font: =ctFont
             FontWeight: =FontWeight.Semibold
             Height: =63
-            Size: =35
+            Size: =ctSizeTitle
             Text: ="Items Received This Semester"
             Width: =507
             X: =24
@@ -263,12 +288,14 @@ Screens:
           Control: ModernText@1.0.0
           Properties:
             Align: =Align.Center
-            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderColor: =ctBorder
             BorderStyle: =BorderStyle.Dashed
             BorderThickness: =0
+            Color: =ctText
+            Font: =ctFont
             FontWeight: =FontWeight.Semibold
             Height: =63
-            Size: =35
+            Size: =ctSizeTitle
             Text: ="Selected Item"
             Width: =326
             X: =832
@@ -276,8 +303,10 @@ Screens:
       - txtitemname:
           Control: ModernText@1.0.0
           Properties:
+            Color: =ctText
+            Font: =ctFont
             Height: =47
-            Size: =20
+            Size: =ctSizeHeader
             Text: ="Item Name:"
             Width: =147
             X: =777
@@ -285,9 +314,11 @@ Screens:
       - txtproductname:
           Control: ModernText@1.0.0
           Properties:
-            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderColor: =ctBorder
             BorderStyle: =BorderStyle.Solid
             BorderThickness: =1
+            Color: =ctText
+            Font: =ctFont
             Height: =47
             Text: =varSelectedTransaction.Product.Value
             Width: =391
@@ -296,8 +327,10 @@ Screens:
       - txtdatereceived:
           Control: ModernText@1.0.0
           Properties:
+            Color: =ctText
+            Font: =ctFont
             Height: =61
-            Size: =20
+            Size: =ctSizeHeader
             Text: ="Date Received:"
             Width: =145
             X: =777
@@ -305,9 +338,11 @@ Screens:
       - txtdate:
           Control: ModernText@1.0.0
           Properties:
-            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderColor: =ctBorder
             BorderStyle: =BorderStyle.Solid
             BorderThickness: =1
+            Color: =ctText
+            Font: =ctFont
             Height: =47
             Text: |-
               =
@@ -321,9 +356,11 @@ Screens:
       - txtquantitynumber:
           Control: ModernText@1.0.0
           Properties:
-            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderColor: =ctBorder
             BorderStyle: =BorderStyle.Solid
             BorderThickness: =1
+            Color: =ctText
+            Font: =ctFont
             Height: =42
             Text: =varSelectedTransaction.Quantity
             Width: =140
@@ -332,8 +369,10 @@ Screens:
       - txtquantity:
           Control: ModernText@1.0.0
           Properties:
+            Color: =ctText
+            Font: =ctFont
             Height: =42
-            Size: =20
+            Size: =ctSizeHeader
             Text: ="Quantity:"
             Width: =132
             X: =778
@@ -341,8 +380,10 @@ Screens:
       - txttransactiontype:
           Control: ModernText@1.0.0
           Properties:
+            Color: =ctText
+            Font: =ctFont
             Height: =38
-            Size: =20
+            Size: =ctSizeHeader
             Text: ="Transaction Type:"
             Width: =174
             X: =777
@@ -350,11 +391,13 @@ Screens:
       - txttransaction:
           Control: ModernText@1.0.0
           Properties:
-            BorderColor: =RGBA(184, 0, 0, 1)
+            BorderColor: =ctBorder
             BorderStyle: =BorderStyle.Solid
             BorderThickness: =1
+            Color: =ctText
+            Font: =ctFont
             Height: =47
-            Size: =20
+            Size: =ctSizeHeader
             Text: =varSelectedTransaction.'Transaction Type'.Value
             Width: =140
             X: =947
@@ -363,7 +406,7 @@ Screens:
           Control: ModernButton@1.0.0
           Properties:
             BasePaletteColor: =ctRed
-            Height: =35
+            Height: =ctButtonHeight
             OnSelect: |-
               =If(
                   IsBlank(varSelectedTransaction),
@@ -394,6 +437,7 @@ Screens:
                       NotificationType.Success
                   )
               )
+            Size: =ctSizeBody
             Text: ="Process Return"
             Width: =169
             X: =1170
@@ -401,17 +445,20 @@ Screens:
       - IconHome_3:
           Control: Classic/Icon@2.5.0
           Properties:
-            BorderColor: =RGBA(0, 18, 107, 1)
-            Color: =ctRed
+            BorderColor: =ctBorder
+            Color: =ctWhite
+            Height: =44
             Icon: =Icon.Home
             OnSelect: =Navigate(ScrHome)
-            X: =19
-            Y: =17
+            Width: =44
+            X: =ctMargin
+            Y: =(ctHeaderHeight - 44) / 2
       - Icon3:
           Control: Classic/Icon@2.5.0
           Properties:
-            BorderColor: =RGBA(0, 18, 107, 1)
-            Color: =ctRed
+            BorderColor: =ctBorder
+            Color: =ctWhite
+            Height: =44
             Icon: =Icon.Reset
             OnSelect: |-
               =Set(varSelectedStudent, Blank());
@@ -425,5 +472,6 @@ Screens:
                   "Form cleared.",
                   NotificationType.Information
               )
-            X: =1285
-            Y: =17
+            Width: =44
+            X: =Parent.Width - ctMargin - 44
+            Y: =(ctHeaderHeight - 44) / 2
