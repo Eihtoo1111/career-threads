@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Threads status update</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain team status memo, factual, scannable in one minute.
+   IDEA: the app's own look — a red Seneca header bar over a white sheet.
+   PICTURE: three large tallies (fixed / bugs left / critical) right under the header.
+   COLOUR and TYPE: Seneca red #DA291C, charcoal #262626, white; Open Sans like the app.
+   LAYOUT: header band, tallies, two ruled tables, short next-steps list. */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#141516);--sheet:light-dark(#ffffff,#1d1f21);--ink:light-dark(#262626,#ececec);--mute:light-dark(#5f6266,#a4a8ad);--rule:light-dark(#dcdde0,#33363a);--red:#da291c;--redink:light-dark(#b81f14,#ff6a5c);--amber:light-dark(#9a5b00,#f0b04a);--gold:light-dark(#8a7400,#d9c25a);--grey:light-dark(#6b6e72,#9a9ea3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:clamp(22px,3vw,36px) max(5vw,16px)}
+header h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.08;font-weight:700;text-wrap:balance}
+header p{margin:8px 0 0;font-size:16px;opacity:.92}
+main{max-width:1100px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 56px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);padding:clamp(18px,3vw,32px);margin-bottom:24px}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.t{border-left:6px solid var(--grey);padding:6px 0 6px 16px}
+.t b{display:block;font-size:clamp(40px,7vw,64px);line-height:1;font-weight:700}
+.t span{color:var(--mute);font-size:15px}
+.t.ok{border-color:#2e7d32}.t.bug{border-color:#262626}.t.crit{border-color:var(--red)}.t.crit b{color:var(--redink)}
+:root[data-theme=dark] .t.bug{border-color:#ececec}
+.live{margin:18px 0 0;font-size:15px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:8px}
+h2{font-size:24px;margin:0;line-height:1.2}
+h3{font-size:16px;margin:22px 0 6px}
+button{font:600 15px "Open Sans",sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--red);background:transparent;color:var(--redink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+td.id{white-space:nowrap;font-weight:700}
+td.w{white-space:nowrap;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:3px;color:#fff;white-space:nowrap}
+.c{background:var(--red)}.h{background:#b35c00}.m{background:#7a6a00}.l{background:#6b6e72}
+.deadline{color:var(--redink);font-weight:600}
+ol,ul{padding-left:22px;margin:8px 0}li{margin:4px 0}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.tally{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:in .35s ease-out both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <h1>Career Threads Management System: status update</h1>
+  <p>5 December 2026 · Power Apps, Seneca Polytechnic</p>
+</header>
+<main>
+  <section class="sheet">
+    <div class="tally">
+      <div class="t ok"><b>10</b><span>items fixed or checked</span></div>
+      <div class="t bug"><b>11</b><span>bugs still open</span></div>
+      <div class="t crit"><b>3</b><span>of them critical</span></div>
+    </div>
+    <p class="live"><b>Live version: 133</b>, with the Seneca restyle, published 5 Dec 2026. The previous live version (131) can be republished from the app's Versions page if needed.</p>
+  </section>
+
+  <section class="sheet">
+    <div class="bar"><h2>Fixed / done</h2><button id="copy" type="button">Copy as text</button></div>
+    <table class="stack">
+      <thead><tr><th>What</th><th>Where</th><th>Status</th></tr></thead>
+      <tbody id="fixed"></tbody>
+    </table>
+  </section>
+
+  <section class="sheet">
+    <h2>Bugs still open (11)</h2>
+    <table class="stack" style="margin-top:10px">
+      <thead><tr><th>ID</th><th>Priority</th><th>Bug</th><th>Effect</th></tr></thead>
+      <tbody id="bugs"></tbody>
+    </table>
+    <p class="note"><span class="deadline">Deadline:</span> B-1 must be fixed before 1 January 2027.</p>
+  </section>
+
+  <section class="sheet">
+    <h2>Other open items (not bugs)</h2>
+    <ul>
+      <li><b>Styling follow-ups:</b> a few modern controls keep default grey and purple details. On Checkout, Tab moves into the section headings. Return and Checkout show student info differently.</li>
+      <li><b>Accessibility:</b> about 300 App Checker items, mostly missing screen-reader labels.</li>
+      <li><b>Cleanup:</b> remove the unused sample data and dead code, and rename default control names.</li>
+      <li><b>Handover risks:</b> the lists live on Ren's personal OneDrive, so plan a move to a Seneca team site. The app depends on one owner, so add co-owners.</li>
+    </ul>
+    <h3>Proposed next steps</h3>
+    <ol>
+      <li>Fix <b>B-1, B-2 and B-11</b>. B-1 must be fixed before 1 Jan 2027.</li>
+      <li>Then B-3, B-8, B-6 and B-5.</li>
+      <li><b>Team decision needed (B-4):</b> should a returned item give the student their allowance back for the semester?</li>
+    </ol>
+  </section>
+</main>
+<script>
+{
+const fixed=[
+ ['<b>Checkout limits enforced.</b> Add Item counts items already used this semester plus the basket and blocks anything over the limit (Traditional 3, Non-Traditional 3, Accessory 3, Shoes 1). Checkout also refuses an over-limit basket. Before this, the screen could show “4 of 3 used”.','Checkout','Published'],
+ ['Checkout button only works once a student is selected and the basket has items.','Checkout','v131'],
+ ['<b>Connections double-checked, no changes made.</b> All 5 lists use one SharePoint connection, and every column the app uses exists.','Whole app','Verified'],
+ ['Student lookup re-tested, by Student ID and by first + last name.','Checkout','Verified'],
+ ['<b>Seneca branding on all 8 screens:</b> red header bar, light grey background, white panels, dark section headings.','All screens','v133'],
+ ['<b>Same format everywhere:</b> one header style, titles as “Career Threads – Screen”, Open Sans in 4 sizes, red main buttons, white-and-red secondary buttons, matching inputs.','All screens','v133'],
+ ['<b>Home redesigned:</b> dark tiles with icons, a whole-tile click with a hover highlight, and a welcome line.','Home','v133'],
+ ['<b>Register Student re-laid out</b> as a 2-column form (Student ID / Seneca Email, First / Last Name, Program), with format hints in the boxes.','Register','v133'],
+ ['Bug fixed: clicking the red edge of the Inventory card on Home opened Student Registration.','Home','v133'],
+ ['Git repository created: app source, data model, style guide, backlog.','–','Done']
+];
+const P={c:'Critical',h:'High',m:'Medium',l:'Low'};
+const bugs=[
+ ['B-1','c','Semester is <b>hardcoded to “2026F”</b> when Checkout counts a student’s usage.','From 1 Jan 2027 every student shows 0 used, so the limits stop working.'],
+ ['B-2','c','<b>Name search doesn’t load usage.</b>','A student found by name shows 0 used, so staff can check out past the limit. Duplicate names pick the first match.'],
+ ['B-11','c','<b>Inventory can go negative.</b> Nothing checks stock at checkout.','F_Jackets - S shows −2: 28 received, 30 checked out.'],
+ ['B-3','h','Usage shows blank instead of 0.','Reads “of 3 used” with no number.'],
+ ['B-4','h','Return <b>overwrites the original checkout record</b>.','Checkout history is lost, and returns aren’t limited to the current semester.'],
+ ['B-5','h','8 delegation warnings on Inventory.','Totals silently go wrong once the Transactions list passes 500–2,000 rows.'],
+ ['B-6','h','Checkout has no error handling and no double-click guard.','A failed save still clears the basket and shows “Complete”. A double-click can save twice.'],
+ ['B-7','m','Intake quantity isn’t checked.','Blank, 0, negative or text values aren’t blocked.'],
+ ['B-8','m','Limit messages aren’t standard.','Should read “Traditional / Non-Traditional / Accessory / Shoes limit reached”. The limits are also typed in separately in several places.'],
+ ['B-9','m','On Reports, clicking the Discrepancies card does nothing.','No drill-down.'],
+ ['B-10','l','Eligibility (students and alumni only) is only checked at registration.','Checkout trusts the Students list.']
+];
+document.getElementById('fixed').innerHTML=fixed.map(r=>`<tr><td>${r[0]}</td><td class="w">${r[1]}</td><td class="w">${r[2]}</td></tr>`).join('');
+document.getElementById('bugs').innerHTML=bugs.map(r=>`<tr><td class="id">${r[0]}</td><td><span class="tag ${r[1]}">${P[r[1]]}</span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+const text=()=>['Career Threads Management System: status update (5 Dec 2026)','Live version: 133 (Seneca restyle).','',
+ 'FIXED / DONE ('+fixed.length+')',...fixed.map((r,i)=>`${i+1}. ${strip(r[0])} [${r[1]}, ${r[2]}]`),'',
+ 'BUGS STILL OPEN ('+bugs.length+')',...bugs.map(r=>`${r[0]} (${P[r[1]]}): ${strip(r[2])} → ${strip(r[3])}`),'',
+ 'Next: fix B-1, B-2 and B-11 first (B-1 before 1 Jan 2027). Team decision needed on B-4 (should returns restore the allowance?).'].join('\n');
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());b.textContent='Copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy as text',2000)});
+}
+</script>
+</body>
+</html>
