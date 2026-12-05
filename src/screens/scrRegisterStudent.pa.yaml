@@ -65,8 +65,8 @@ Screens:
             Size: =ctSizeBody
             Text: ="Create Student"
             Width: =180
-            X: =61
-            Y: =640
+            X: =93
+            Y: =ctHeaderHeight + 40 + 368
       - btnCancel:
           Control: Classic/Button@2.2.0
           Properties:
@@ -94,8 +94,8 @@ Screens:
             Size: =ctSizeBody
             Text: ="Cancel"
             Width: =140
-            X: =257
-            Y: =640
+            X: =289
+            Y: =ctHeaderHeight + 40 + 368
       - Form1:
           Control: Form@2.4.4
           Variant: Classic
@@ -104,7 +104,7 @@ Screens:
             BorderColor: =ctBorder
             DataSource: ='Students List-Master Record'
             DefaultMode: =FormMode.New
-            Height: =489
+            Height: =344
             OnFailure: |-
               =Notify(
                   "Registration Failed",
@@ -119,9 +119,9 @@ Screens:
               ResetForm(Form1);
               NewForm(Form1);
               Navigate(ScrCheckout)
-            Width: =1034
-            X: =29
-            Y: =128
+            Width: =1240
+            X: =63
+            Y: =ctHeaderHeight + 40
           Children:
             - StudentID_DataCard1:
                 Control: TypedDataCard@1.0.7
@@ -131,11 +131,11 @@ Screens:
                   DataField: ="StudentID"
                   Default: =ThisItem.StudentID
                   DisplayName: =DataSourceInfo([@'Students List-Master Record'],DataSourceInfo.DisplayName,StudentID)
-                  Height: =113
+                  Height: =112
                   MaxLength: =DataSourceInfo([@'Students List-Master Record'], DataSourceInfo.MaxLength, StudentID)
                   Required: =true
                   Update: =DataCardValue4.Text
-                  Width: =688
+                  Width: =620
                   X: =0
                   Y: =0
                 Children:
@@ -181,6 +181,7 @@ Screens:
                         Width: =Parent.Width - 60
                         X: =30
                         Y: =DataCardKey4.Y + DataCardKey4.Height + 5
+                        HintText: "=\"9 digits: starts with 1 (student) or 0 (alumni)\""
                   - ErrorMessage4:
                       Control: Label@2.5.1
                       MetadataKey: ErrorMessage
@@ -224,11 +225,11 @@ Screens:
                   DataField: ="FirstName"
                   Default: =ThisItem.'First Name'
                   DisplayName: =DataSourceInfo([@'Students List-Master Record'],DataSourceInfo.DisplayName,'First Name')
-                  Height: =113
+                  Height: =112
                   MaxLength: =DataSourceInfo([@'Students List-Master Record'], DataSourceInfo.MaxLength, 'First Name')
                   Required: =true
                   Update: =DataCardValue1.Text
-                  Width: =688
+                  Width: =620
                   X: =0
                   Y: =1
                 Children:
@@ -317,13 +318,13 @@ Screens:
                   DataField: ="LastName"
                   Default: =ThisItem.'Last Name'
                   DisplayName: =DataSourceInfo([@'Students List-Master Record'],DataSourceInfo.DisplayName,'Last Name')
-                  Height: =128
+                  Height: =112
                   MaxLength: =DataSourceInfo([@'Students List-Master Record'], DataSourceInfo.MaxLength, 'Last Name')
                   Required: =true
                   Update: =DataCardValue2.Text
-                  Width: =688
-                  X: =0
-                  Y: =2
+                  Width: =620
+                  X: =1
+                  Y: =1
                 Children:
                   - DataCardKey2:
                       Control: Label@2.5.1
@@ -410,13 +411,13 @@ Screens:
                   DataField: ="SenecaEmail"
                   Default: =ThisItem.'Seneca Email'
                   DisplayName: =DataSourceInfo([@'Students List-Master Record'],DataSourceInfo.DisplayName,'Seneca Email')
-                  Height: =118
+                  Height: =112
                   MaxLength: =DataSourceInfo([@'Students List-Master Record'], DataSourceInfo.MaxLength, 'Seneca Email')
                   Required: =false
                   Update: =DataCardValue3.Text
-                  Width: =688
-                  X: =0
-                  Y: =3
+                  Width: =620
+                  X: =1
+                  Y: =0
                 Children:
                   - DataCardKey3:
                       Control: Label@2.5.1
@@ -460,6 +461,7 @@ Screens:
                         Width: =Parent.Width - 60
                         X: =30
                         Y: =DataCardKey3.Y + DataCardKey3.Height + 5
+                        HintText: ="name@myseneca.ca"
                   - ErrorMessage3:
                       Control: Label@2.5.1
                       MetadataKey: ErrorMessage
@@ -505,9 +507,10 @@ Screens:
                   DisplayName: =DataSourceInfo([@'Students List-Master Record'],DataSourceInfo.DisplayName,'Program')
                   Required: =true
                   Update: =DataCardValue5.Selected
-                  Width: =344
-                  X: =1
-                  Y: =3
+                  Width: =620
+                  X: =0
+                  Y: =2
+                  Height: =112
                 Children:
                   - DataCardKey5:
                       Control: Label@2.5.1

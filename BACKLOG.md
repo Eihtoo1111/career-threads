@@ -82,7 +82,7 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
 - **Impact:** F_Jackets - S (5-7) shows −2: 28 received, 30 checked out. Either checkouts were allowed with no stock, or some intake was never recorded.
 - **Fix:** Add a stock check to Add Item and Checkout: `available = Intake + AuditAdjustment − Checkout (+ Return)`. Block when the basket would exceed it. Then reconcile the existing data with an Audit adjustment.
 
-### 🟡 B-12 Home: the red edge of the Inventory card opens Student Registration
+### ✅ B-12 Home: the red edge of the Inventory card opens Student Registration (fixed in the draft by the new Home tiles)
 - **Where:** `ScrHome.Rectangle7_1.OnSelect = Navigate(scrRegisterStudent)`. It should be `Navigate(ScrInventory)`.
 - The red edge of the Intake card (`Rectangle7_4`) has no OnSelect at all.
 
@@ -98,6 +98,8 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
 - Red header bar, light grey background, white panels and cards, dark section bands. See `docs/style-guide.md`.
 
 ### ✅ U-2 Consistent layout: done 2026-12-05 (saved draft, **not published**)
+- Home: dark Seneca tiles (icon, title, subtitle, red accent, hover highlight) and a welcome line. The whole tile is clickable.
+- Register Student: a 2-column form (Student ID | Seneca Email, First | Last Name, Program), with input hints.
 - Same header on every screen.
 - Same title format: "Career Threads – <Screen>".
 - Open Sans everywhere, using only 4 font sizes.
@@ -108,7 +110,6 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
   - Use a custom Seneca modern theme.
   - Or swap these for classic controls.
 - The section bands on Checkout ("Student Information"…) are view-only text inputs, so Tab moves focus into them. Replace them with labels.
-- Home has a large gap between the header and the cards. Move the cards up, or add a short welcome line.
 - Return: the "Student Information" values sit in grey boxes, while Checkout shows them as plain text. Align the two.
 
 ### 🟡 U-3 Accessibility (App Checker)

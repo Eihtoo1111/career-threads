@@ -33,6 +33,7 @@ docs/
   style-guide.md           Seneca colours, fonts and building blocks used in the app
 tools/
   restyle.py               applies the style guide to exported screen YAML
+  redesign.py              Home tiles + 2-column Register form (run after restyle.py)
 src/
   screens/*.pa.yaml        app source exported from v131 (App formulas + every screen)
   AppCheckerResult.sarif   App Checker output for v131 (delegation, accessibility, etc.)
