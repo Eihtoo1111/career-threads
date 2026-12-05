@@ -3,7 +3,7 @@
 | Screen | Status | Notes |
 |---|---|---|
 | Home | ✅ Working | Cards link to every screen. A separate button opens Return. The Inventory card's red edge opens Register (B-12). |
-| Register Student | ✅ Working | Checks the ID format `[01]\d{8}`. Restyled in the draft. |
+| Register Student | ✅ Working | Checks the ID format `[01]\d{8}`. 2-column form with input hints (v133). |
 | Checkout | ✅ Working with known issues | Lookup by ID and by name was verified 2026-12-05. Add Item and Checkout block anything over the limit (fixed earlier). The semester filter is hardcoded to `2026F` (B-1). Name search doesn't load usage (B-2). |
 | Intake | ✅ Working | Quantity isn't validated (B-7). The source dropdown is hardcoded. |
 | Inventory | ⚠️ Working, with delegation warnings | Counts come straight from Transactions on the client side. 8 delegation warnings (B-5). |
