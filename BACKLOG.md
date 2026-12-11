@@ -15,6 +15,17 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
 
 ---
 
+## 📝 2026-12-11: changes in the Studio draft (saved, NOT published)
+
+> The live app has moved past the v133 copy in `src/`. Ren and the team added a Recent Transactions screen (`ScrTransactions`), an archive on Home, and a modern `StudentIDInput`. Re-export `src/` before the next restyle.
+
+- **B-13 (fixed in draft): an old search value stays on Checkout.**
+  - Searching by name now clears the Student ID box (`IconSearch.OnSelect` → `Reset(StudentIDInput)`).
+  - Searching by ID now clears the First/Last name boxes (`StudentIDInput.OnChange` → `Reset(txtFN); Reset(txtLN)`).
+- **B-2: looks fixed by the team.** The name search now loads `colUsage` from `varStudent.StudentID`.
+- **B-4 (partly fixed): return date.** In Ren's draft, Process Return sets `'Transaction Date': Now()`, so the date changes to the return date. The original checkout date is still overwritten. Returns processed before publishing keep the old date, so correct those rows in the Transactions list by hand.
+- **Still open:** `StudentIDInput.OnChange` still hardcodes `"2026F"` (B-1).
+
 ## 🐞 Bugs
 
 ### 🔴 B-1 Semester code is hardcoded to `"2026F"` in the Checkout usage lookup
