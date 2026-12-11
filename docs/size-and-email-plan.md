@@ -1,6 +1,6 @@
 # Size dropdown and required email (2026-12-11, as built)
 
-These are app-only changes. No lists, columns or connections were changed. Published 2026-12-11 and checked in Play.
+These are app-only changes. No lists, columns or connections were changed. Published 2026-12-11 and checked in Play. The M_Shirt/M_Shirts merge is saved and tested in preview but **not published yet**.
 
 ## 1. Size dropdown next to Product
 
@@ -12,24 +12,38 @@ Product titles already contain the size, for example `F_Shirt - XXS - S (8 DOWN)
 
 The layout on each screen is now `Product ▾ | Size ▾ | Quantity`. The saved record is still the **same Products record** as before, so the Transactions data is unchanged.
 
+### Merging singular/plural names (2026-12-11, second change)
+
+The Products list has both `M_Shirt` (size XS) and `M_Shirts` (S, M, L, XL). The dropdowns now show these as one product, `M_Shirt`, with all five sizes.
+
+- **The rule:** when a name ends in "s" and the same name without the "s" also exists, the plural is shown under the singular name. Only `M_Shirt`/`M_Shirts` matched this rule on 2026-12-11.
+- **Data:** the Products and Transactions lists are unchanged. Each checkout still saves the exact Products record that was picked.
+
 ### Checkout and Intake (classic dropdowns)
 
-`ClearCollect(colProducts, Products);` was added to the start of each screen's `OnVisible`. Running `Distinct` on the local copy avoids the delegation warning.
+Each screen's `OnVisible` starts by building two collections. Building them locally also avoids the delegation warning.
+
+```
+ClearCollect(colProductsRaw, AddColumns(Products,
+    RawName,   Trim(First(Split(Title, " - ")).Value),
+    SizeLabel, If(" - " in Title, Mid(Title, Find(" - ", Title) + 3), "One size")));
+ClearCollect(colProducts, AddColumns(colProductsRaw,
+    BaseName, If(EndsWith(RawName, "s") && Left(RawName, Len(RawName) - 1) in colProductsRaw.RawName,
+                 Left(RawName, Len(RawName) - 1), RawName)));
+```
 
 ```
 // Product (Checkout: ddProductType, Intake: ddIntakeProductType)
-Items: Sort(Distinct(colProducts, Trim(First(Split(Title, " - ")).Value)), Value)
+Items: Sort(Distinct(colProducts, BaseName), Value)
 
 // Size (Checkout: DropdownProduct, Intake: dpdProducts)
-// These keep their old names, so Add Item still reads .Selected.AllocationType etc.
-Items: AddColumns(
-    Filter(colProducts, Title = sel || StartsWith(Title, sel & " - ")),
-    SizeLabel, If(Title = sel, "One size", Mid(Title, Len(sel) + 4)))
+// These keep their old names, so Add Item still reads .Selected.ID / .Name / .AllocationType
+Items: Filter(colProducts, BaseName = <Product dropdown>.Selected.Value)
 Value: SizeLabel
 AllowEmptySelection: false   // the first size is always selected, so Add Item never gets a blank
 ```
 
-Here `sel` stands for the Product dropdown's `.Selected.Value`. The filter `StartsWith(Title, sel & " - ")` includes the separator, so `M_Jacket` does not match `M_Jackets`.
+The size is the text after the **first** `" - "`, so sizes that also contain `" - "` stay whole.
 
 New labels:
 - `lblSizeTitle` on Checkout.
@@ -37,14 +51,16 @@ New labels:
 
 ### Audit (modern combo boxes inside FrmAudit)
 
+Audit uses the same merge rule, applied to `Choices([@Transactions].Product)` inside a `With({raw: ...})`.
+
 - **New `cbAuditProductType`** inside `Product Type_DataCard1`:
-  - Items: `Sort(Distinct(Choices([@Transactions].Product), Trim(First(Split(Value, " - ")).Value)), Value)`
+  - Items: the distinct BaseName values.
   - OnChange: `Reset(DataCardValue9)`
 - **`DataCardValue9`** is now the Size box:
-  - Items: the same `AddColumns(Filter(Choices(...)...), SizeLabel, ...)` pattern.
+  - Items: the choices whose BaseName matches the selected product, plus a `SizeLabel` column.
   - ItemDisplayText: `ThisItem.SizeLabel`
   - X: 216
-- **Card Update:** `If(IsBlank(DataCardValue9.Selected.Value), Blank(), {Value: DataCardValue9.Selected.Value})`. This sends only the choice value, not the extra SizeLabel column.
+- **Card Update:** `If(IsBlank(DataCardValue9.Selected.Value), Blank(), {Value: DataCardValue9.Selected.Value})`. This sends only the choice value, not the extra columns.
 
 ## 2. Email is required at Student Registration
 

@@ -42,6 +42,7 @@ See `docs/size-and-email-plan.md` for the formulas.
   - Alumni (ID starting with 0) may use myseneca or a personal email.
   - The email is stored in the existing `Seneca Email` column.
 - **Checked in Play after publishing:** Checkout shows Product | Size | Quantity, and F_Shirt fills its first size automatically. On a fresh load the Product box starts blank until staff pick one (the old Product dropdown also started blank).
+- **M_Shirt / M_Shirts merged (saved, not published).** The dropdowns now show one `M_Shirt` with sizes XS, S, M, L and XL. The rule is generic: a plural name joins its singular when both exist. No list data changed. Checked in preview on Checkout, Intake and Audit.
 - **Still to test:** one real Checkout, one Intake and one Audit submit with the new dropdowns.
 
 ## 🐞 Bugs
