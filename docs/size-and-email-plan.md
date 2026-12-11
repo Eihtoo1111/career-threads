@@ -1,6 +1,6 @@
 # Size dropdown and required email (2026-12-11, as built)
 
-These are app-only changes. No lists, columns or connections were changed. The changes are saved in Studio but **not published yet**.
+These are app-only changes. No lists, columns or connections were changed. Published 2026-12-11 and checked in Play.
 
 ## 1. Size dropdown next to Product
 

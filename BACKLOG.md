@@ -29,7 +29,7 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
   - **Date Received** (`txtdate`) now shows today's date, the date the item comes back, instead of the checkout date.
 - **Still open:** `StudentIDInput.OnChange` still hardcodes `"2026F"` (B-1).
 
-## 📝 2026-12-11: Size dropdown + required email (saved, NOT published)
+## 📝 2026-12-11: Size dropdown + required email (published 2026-12-11)
 
 See `docs/size-and-email-plan.md` for the formulas.
 
@@ -41,7 +41,8 @@ See `docs/size-and-email-plan.md` for the formulas.
   - Current students (ID starting with 1) must use an `@myseneca.ca` email.
   - Alumni (ID starting with 0) may use myseneca or a personal email.
   - The email is stored in the existing `Seneca Email` column.
-- **Still to test after publishing:** one real Checkout, one Intake and one Audit submit with the new dropdowns.
+- **Checked in Play after publishing:** Checkout shows Product | Size | Quantity, and F_Shirt fills its first size automatically. On a fresh load the Product box starts blank until staff pick one (the old Product dropdown also started blank).
+- **Still to test:** one real Checkout, one Intake and one Audit submit with the new dropdowns.
 
 ## 🐞 Bugs
 
