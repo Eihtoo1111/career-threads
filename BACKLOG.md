@@ -24,6 +24,9 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
   - Searching by ID now clears the First/Last name boxes (`StudentIDInput.OnChange` → `Reset(txtFN); Reset(txtLN)`).
 - **B-2: looks fixed by the team.** The name search now loads `colUsage` from `varStudent.StudentID`.
 - **B-4 (partly fixed, published; not tested with a real return): return date.** Now Process Return sets `'Transaction Date': Now()`, so the date changes to the return date. The original checkout date is still overwritten. Returns processed before 2026-12-11 keep the old date, so correct those rows in the Transactions list by hand.
+- **Return screen tidy-up (saved in draft 2026-12-11, not yet published):**
+  - The gallery's second line showed the record's internal name (e.g. "Check_Out r122"). `Subtitle8` now shows "Checked out: <date>".
+  - **Date Received** (`txtdate`) now shows today's date, the date the item comes back, instead of the checkout date.
 - **Still open:** `StudentIDInput.OnChange` still hardcodes `"2026F"` (B-1).
 
 ## 🐞 Bugs
