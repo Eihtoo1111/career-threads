@@ -1,6 +1,6 @@
 # Size dropdown and required email (2026-12-11, as built)
 
-These are app-only changes. No lists, columns or connections were changed. Published 2026-12-11 and checked in Play. The M_Shirt/M_Shirts merge is saved and tested in preview but **not published yet**.
+These are app-only changes. No lists, columns or connections were changed. Published 2026-12-11 and checked in Play. The M_Shirt/M_Shirts merge was published at 3:00 PM and checked in Play (M_Shirt shows XS, S, M, L, XL).
 
 ## 1. Size dropdown next to Product
 
