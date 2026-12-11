@@ -29,6 +29,20 @@ Every fix must respect the foundation rule: no new lists, no connection changes,
   - **Date Received** (`txtdate`) now shows today's date, the date the item comes back, instead of the checkout date.
 - **Still open:** `StudentIDInput.OnChange` still hardcodes `"2026F"` (B-1).
 
+## 📝 2026-12-11: Size dropdown + required email (saved, NOT published)
+
+See `docs/size-and-email-plan.md` for the formulas.
+
+- **Size dropdown.** Checkout, Intake and Audit now show `Product ▾ | Size ▾ | Quantity`.
+  - The size is split from the Product title at the first `" - "`.
+  - `Bag` and `Belt` show "One size".
+  - No list changes: the same Products record is saved.
+- **Required email at Student Registration.**
+  - Current students (ID starting with 1) must use an `@myseneca.ca` email.
+  - Alumni (ID starting with 0) may use myseneca or a personal email.
+  - The email is stored in the existing `Seneca Email` column.
+- **Still to test after publishing:** one real Checkout, one Intake and one Audit submit with the new dropdowns.
+
 ## 🐞 Bugs
 
 ### 🔴 B-1 Semester code is hardcoded to `"2026F"` in the Checkout usage lookup
